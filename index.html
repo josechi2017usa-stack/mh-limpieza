@@ -123,7 +123,7 @@ header{flex-wrap:wrap}#red{display:none;flex:0 0 auto;width:calc(100% + 32px);ma
 <dialog id="dlg"><h2 id="dt"></h2><div id="dc"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="s" id="no">Cancelar</button><button id="si">✔️ Confirmar</button></div></dialog>
 <script src="transporte.js"></script>
 <script>
-const VERSION_APP = "1.2";
+const VERSION_APP = "1.3";
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 let S = {token: '', rol: '', nombre: ''}, ocupado = false, fecha = '', acciones = [];
 function aviso(t) { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(m.t); m.t = setTimeout(() => m.style.display = 'none', 4500); }
@@ -591,7 +591,7 @@ function marcar(t, estado, motivo) {
 const ficha = t => `<p class="dicho">${t.emoji} ${esc(t.labor)}<br>📍 <b>${esc(t.zona)}</b></p>`;
 const empezar = t => () => confirmar('¿Empezar esta tarea?', ficha(t), () => { marcar(t, 'EN_CURSO'); });
 const terminar = t => () => confirmar('¿Terminaste?', ficha(t), () => { marcar(t, 'CONCLUIDA'); });
-const rectificar = t => () => confirmar('¿Rectificar esta tarea?', ficha(t) + '<p>Volverá a «haciendo» para que completes lo que faltó.</p>', () => { marcar(t, 'EN_CURSO'); });
+const rectificar = t => () => confirmar('¿Rectificar esta tarea?', ficha(t) + '<p>Volverá a «en progreso» para que completes lo que faltó.</p>', () => { marcar(t, 'EN_CURSO'); });
 const MOTIVOS_NO = ['🔒 Puerta cerrada', '👥 Zona ocupada', '🧴 Falta material', '⏰ No alcanzó el tiempo'];
 const noPude = t => () => {
   const confirmarMotivo = m => confirmar('¿Marcar «No pude»?', ficha(t) + '<p>' + esc(m) + '</p>', () => { marcar(t, 'NO_HECHA', m); });
@@ -599,7 +599,7 @@ const noPude = t => () => {
 };
 const comoSeHace = t => () => { const k = temaDe(t); mostrar(AYUDA[k][0] + ' ' + AYUDA[k][1], (t.pasos.length ? '<p><b>✔️ Al terminar, revisa</b></p><ul>' + t.pasos.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : '') + fichaHTML(k)); };
 /* Una sola lista: todas las tareas iguales, numeradas y en su sitio; el color y la palabra dicen cómo está cada una. */
-const ESTADO_TARJETA = {PENDIENTE: ['porhacer', 'POR HACER'], EN_CURSO: ['haciendo', '🧹 HACIENDO'], CONCLUIDA: ['lista', '✅ TERMINADO'], APROBADA: ['lista', '👍 APROBADO'],
+const ESTADO_TARJETA = {PENDIENTE: ['porhacer', 'POR HACER'], EN_CURSO: ['haciendo', '🧹 EN PROGRESO'], CONCLUIDA: ['lista', '✅ TERMINADO'], APROBADA: ['lista', '👍 APROBADO'],
   NO_HECHA: ['nopudo', '✋ NO SE PUDO'], OBSERVADA: ['corregir', '👀 CORREGIR'], PAUSADA: ['pausa', '⏸️ EN PAUSA']};
 function tarjetaTarea(t, n, o) {
   const e = ESTADO_TARJETA[t.estado] || ESTADO_TARJETA.PENDIENTE, sigue = t === o.sigue;
@@ -613,7 +613,7 @@ function tarjetaTarea(t, n, o) {
   else if (o.activo && (t.estado === 'CONCLUIDA' || t.estado === 'NO_HECHA') && !o.curso)
     botones = b('↩️ Me equivoqué o faltó algo', rectificar(t), 's ancho');
   const foco = t === o.curso || (!o.curso && sigue) ? 'id="foco"' : '';
-  return `<div class="tarjeta ${e[0]} ${sigue ? 'sigue' : ''}" ${foco}><div class="row"><span class="num">${n}</span><span class="grow est">${sigue ? '👉 SIGUE' : e[1]}</span>${t.prioridad === 'A' ? '<span class="tag">❗ Importante</span>' : ''}</div>
+  return `<div class="tarjeta ${e[0]} ${sigue ? 'sigue' : ''}" ${foco}><div class="row"><span class="num">${n}</span><span class="grow est">${sigue ? '👉 COMENZAMOS' : e[1]}</span>${t.prioridad === 'A' ? '<span class="tag">❗ Importante</span>' : ''}</div>
     <h3>${esc(t.zona)}</h3><p>${t.de ? '<b>➕ Apoyo a ' + esc(corto(t.de)) + '</b><br>' : ''}${t.emoji} ${esc(t.labor)}${t.hora ? ' · ⏰ ' + t.hora : ''}</p>
     ${t.estado === 'OBSERVADA' || (t.estado === 'EN_CURSO' && t.motivo) ? `<p class="dicho">👀 Corregir: ${esc(t.motivo)}</p>` : ''}${t.estado === 'NO_HECHA' && t.motivo ? `<p>${esc(t.motivo)}</p>` : ''}
     ${t.estado === 'EN_CURSO' ? `<p class="dicho">Empezaste ${t.inicio} · ⏱️ <b class="crono" data-m="${t.minutos}" data-t="${t.tramo}">${enMin(lleva(t))}</b></p>` : ''}${hecha(t) && tiempos(t) ? `<p>${tiempos(t)}</p>` : ''}${botones}</div>`;
