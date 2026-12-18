@@ -123,7 +123,7 @@ header{flex-wrap:wrap}#red{display:none;flex:0 0 auto;width:calc(100% + 32px);ma
 <dialog id="dlg"><h2 id="dt"></h2><div id="dc"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="s" id="no">Cancelar</button><button id="si">✔️ Confirmar</button></div></dialog>
 <script src="transporte.js"></script>
 <script>
-const VERSION_APP = "1.0";
+const VERSION_APP = "1.2";
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 let S = {token: '', rol: '', nombre: ''}, ocupado = false, fecha = '', acciones = [];
 function aviso(t) { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(m.t); m.t = setTimeout(() => m.style.display = 'none', 4500); }
@@ -295,7 +295,7 @@ function verEdificios() {
 }
 
 function acceso() {
-  MHT.limpiarSesion(); M = null; P = null; SEG = false; REP = null; S = {token: ''}; VISTA = ''; INICIO = {}; MAPA = null; DIA = null; turno++; ABIERTOS = {}; AQUI = null; FOTO = ''; fotoDe = ''; cambios = false; acciones = []; $('#quien').textContent = ''; $('#mp').style.display = 'none'; $('#campana').style.display = 'none'; conAviso(false);
+  MHT.limpiarSesion(); MHT.setRol(''); fecha = ''; M = null; P = null; SEG = false; REP = null; S = {token: ''}; VISTA = ''; INICIO = {}; MAPA = null; DIA = null; turno++; ABIERTOS = {}; AQUI = null; FOTO = ''; fotoDe = ''; cambios = false; acciones = []; $('#quien').textContent = ''; $('#mp').style.display = 'none'; $('#campana').style.display = 'none'; conAviso(false);
   $('#app').innerHTML = `<div class="card" style="max-width:380px;width:100%;margin:30px auto"><h2>🧹 Limpieza Magna Haus</h2><p>Escribe tu documento y tu clave.</p>
     <label>🪪 Tipo de documento<select id="td"><option>DNI</option><option>CE</option><option>PASAPORTE</option></select></label>
     <label>🔢 Número de documento<input id="nd" inputmode="numeric" autocomplete="username"></label>
@@ -314,7 +314,7 @@ const may = s => s.charAt(0).toUpperCase() + s.slice(1);
 const fechaLarga = f => may(`${DIA_L[dF(f).getUTCDay()]} ${dF(f).getUTCDate()} de ${MES[dF(f).getUTCMonth()]} de ${dF(f).getUTCFullYear()}`);
 const fechaCorta = f => may(`${DIA_L[dF(f).getUTCDay()].slice(0, 3)} ${dF(f).getUTCDate()} ${MES[dF(f).getUTCMonth()].slice(0, 3)}`);
 const horaLima = () => new Date().toLocaleTimeString('es-PE', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima'});
-const horaLima24 = () => new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima'});
+const horaLima24 = ts => new Date(ts == null ? MHT.hora() : ts).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima'});
 const hoyLima = () => new Date().toLocaleDateString('en-CA', {timeZone: 'America/Lima'});
 setInterval(() => { document.querySelectorAll('.reloj').forEach(e => e.textContent = horaLima()); document.querySelectorAll('.crono').forEach(e => e.textContent = enMin(lleva({minutos: +e.dataset.m, tramo: e.dataset.t}))); }, 10000);
 let FOTO = '', fotoDe = '';
@@ -343,7 +343,7 @@ function menu(aqui) {
 }
 document.addEventListener('change', e => { if (e.target.id === 'cal' && e.target.value) { fecha = e.target.value; pintar(); } });
 function pintar(silencio, rapido) {
-  if (S.token && !S.cambiarClave) MHT.guardarSesion(S);
+  if (S.token && !S.cambiarClave) MHT.guardarSesion(S); MHT.setRol(S.rol);
   cabeza();
   if (fotoDe !== S.token) { const t = S.token; fotoDe = t; FOTO = ''; setTimeout(() => { if (S.token !== t) return; llamar('yo', {}, true).then(r => { FOTO = r.foto; cabeza(); document.querySelectorAll('.hola .ava').forEach(e => e.outerHTML = avatar()); }).catch(() => {}); }, 1500); }
   const clave = fecha || 'hoy', render = S.rol === 'TRABAJADOR' ? trabajadora : S.rol === 'SUPERVISOR' ? supervisora : junta;
@@ -362,7 +362,7 @@ function miFoto() {
     im.src = URL.createObjectURL(f);
   });
 }
-const pie = () => `<div class="bot noimp">${b('🖼️ Mi foto', miFoto, 'gris')}${b('🔄 Actualizar', () => pintar(), 'gris')}${b('🚪 Salir', () => confirmar('¿Cerrar sesión?', '', () => { llamar('salir').then(acceso).catch(() => {}); }), 'gris')}</div>`;
+const pie = () => `<div class="bot noimp">${b('🖼️ Mi foto', miFoto, 'gris')}${b('🔄 Actualizar', () => pintar(), 'gris')}${b('🚪 Salir', () => MHT.estado().pendientes ? mostrar('📤 Aún hay marcas por enviar', '<p>Tienes <b>' + MHT.estado().pendientes + '</b> marcas guardadas en el celular que todavía no llegaron.</p><p>Espera a tener señal y vuelve a tocar Salir.</p>') : confirmar('¿Cerrar sesión?', '', () => { llamar('salir').then(acceso).catch(() => {}); }), 'gris')}</div><p class="m" style="text-align:center;font-size:12px;opacity:.6">Versión ${VERSION_APP}</p>`;
 const dias = (f, hoy) => `<div class="franja ${f === hoy ? 'hoy' : 'otro'}">${f === hoy ? '📅 HOY · ' + fechaLarga(f) : '⚠️ Estás viendo otro día<br><small>' + fechaLarga(f) + '</small>' + b('📍 Volver a hoy', () => { fecha = ''; pintar(); }, 'verde')}</div>
   <div class="navdia"><button class="cielo" title="Ver el día anterior" data-a="${acciones.push(() => mover(f, -1)) - 1}">◀ Día anterior</button>
   <div class="centro"><input type="date" id="cal" value="${f}" aria-label="Elegir fecha" title="Abrir calendario"></div>
@@ -556,21 +556,37 @@ const ordenNatural = (a, c) => a.localeCompare(c, 'es', {numeric: true});
 const recorrido = z => { const p = z.match(/Pasadizo (\d+)/); return /\bSS\b|sótano/i.test(z) ? 0 : /^(Lobby|Letrero)/.test(z) ? 0.5 : p ? +p[1] : /^Ascensor/.test(z) ? 40 : /^Escalera/.test(z) ? 50 : 20; };
 const hecha = t => /CONCLUIDA|APROBADA/.test(t.estado);
 const enCurso = t => t.estado === 'EN_CURSO';
-const lleva = t => t.minutos + (t.tramo ? Math.max(0, enMin24(horaLima24()) - enMin24(t.tramo)) : 0);
+const lleva = (t, h) => t.minutos + (t.tramo ? Math.max(0, enMin24(h || horaLima24()) - enMin24(t.tramo)) : 0);
 const enMin24 = h => +String(h).slice(0, 2) * 60 + +String(h).slice(3, 5);
 const tiempos = t => t.inicio && t.fin ? `⏱️ ${t.inicio} a ${t.fin} · <b>${enMin(t.minutos)}</b>` : '';
 let ULTIMA = '', REP = null, DET = false;
-/* se pinta al toque y se guarda por detrás, en orden; si falla, se avisa y se recarga */
+/* Se guarda PRIMERO en el celular y se pinta al toque; el envío va por detrás, en orden.
+   La pantalla = lo último que confirmó el servidor + las marcas que aún esperan (nunca se contradicen). */
+let BASE = null;
+function aplicarMarca(t, estado, motivo, ts, version) {
+  const ya = horaLima24(ts);
+  if (estado === 'EN_CURSO') { t.inicio = t.inicio || ya; t.tramo = ya; t.fin = ''; }
+  else if (t.estado === 'EN_CURSO') { t.minutos = lleva(t, ya); t.fin = ya; t.tramo = ''; }
+  t.estado = estado; t.version = version + 1; t.motivo = motivo || (estado === 'EN_CURSO' && t.motivo) || '';
+}
+function vistaConCola(d0) {
+  const items = MHT.pendientes().filter(it => it.token === S.token);
+  if (!items.length || d0.fecha !== d0.hoy) return d0;
+  const d = JSON.parse(JSON.stringify(d0));
+  items.forEach(it => {
+    const x = it.datos;
+    if (it.accion === 'asistencia') { if (x.tipo === 'ingreso') { if (!d.ingreso) d.ingreso = horaLima24(x.ts); } else if (x.tipo === 'seguir') d.salida = ''; else if (!d.salida) d.salida = horaLima24(x.ts); }
+    else if (it.accion === 'tarea') { const t = d.tareas.find(k => k.id === x.id); if (t && t.version < x.version + 1) aplicarMarca(t, x.estado, x.motivo, x.ts, x.version); }
+  });
+  return d;
+}
 function marcar(t, estado, motivo) {
-  const envio = {id: t.id, version: t.version, estado, motivo};
-  const ya = horaLima24();
-  if (estado === 'EN_CURSO') { t.inicio = t.inicio || ya; t.tramo = ya; t.fin = ''; ULTIMA = ''; }
-  else { if (t.estado === 'EN_CURSO') { t.minutos = lleva(t); t.fin = ya; t.tramo = ''; } ULTIMA = estado === 'CONCLUIDA' ? t.id : ''; }
-  t.estado = estado; t.version++; t.motivo = motivo || (estado === 'EN_CURSO' && t.motivo) || ''; turno++; pendientes++; MAPA = null; guardando();
-  const y = window.scrollY; trabajadora(DIA); window.scrollTo(0, y); MHT.guardarDia(DIA, fecha);
+  ULTIMA = estado === 'EN_CURSO' ? '' : estado === 'CONCLUIDA' ? t.id : '';
+  MHT.encolar('tarea', S.token, {id: t.id, version: t.version, estado, motivo}, {texto: (t.labor || 'Tarea') + (t.zona ? ' · ' + t.zona : '')});
+  turno++; MAPA = null;
+  const y = window.scrollY; trabajadora(BASE); window.scrollTo(0, y);
   const foco = $('#foco'); if (foco) foco.scrollIntoView({block: 'nearest'});
-  cola = cola.then(() => enviar('tarea', envio)).then(r => { if (!r.ok) { fallo = true; aviso('⚠️ No se guardó: ' + r.error); } }, () => { fallo = true; aviso('📡 Sin conexión: la tarea NO se guardó. Márcala otra vez.'); })
-    .then(() => { pendientes--; guardando(); if (!pendientes && fallo) { fallo = false; INICIO = {}; pintar(); } });
+  MHT.volcar();
 }
 const ficha = t => `<p class="dicho">${t.emoji} ${esc(t.labor)}<br>📍 <b>${esc(t.zona)}</b></p>`;
 const empezar = t => () => confirmar('¿Empezar esta tarea?', ficha(t), () => { marcar(t, 'EN_CURSO'); });
@@ -617,12 +633,10 @@ function tarjetasTareas(tareas, esHoy, activo) {
   }).join('');
 }
 document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.k; if (k) ABIERTOS[k] = e.target.open; }, true);
-/* se ve al instante y se guarda por detrás; va en la misma cola que las tareas, así llega antes que ellas */
+/* se ve al instante; se guarda en el celular y va en la misma cola que las tareas, así llega antes que ellas */
 function comenzarJornada() {
-  const d = DIA; d.ingreso = horaLima24(); turno++; pendientes++; MAPA = null; guardando(); trabajadora(d); window.scrollTo(0, 0); MHT.guardarDia(d, fecha);
-  const falla = m => { fallo = true; aviso(m); };
-  cola = cola.then(() => enviar('asistencia', {tipo: 'ingreso'})).then(r => { if (!r.ok) falla('⚠️ No se guardó tu ingreso: ' + r.error); }, () => falla('📡 Sin conexión: tu ingreso NO se guardó. Toca «Comenzar mi jornada» otra vez.'))
-    .then(() => { pendientes--; guardando(); if (pendientes) return; if (fallo) { fallo = false; INICIO = {}; pintar(); } else pintar(true); });
+  MHT.encolar('asistencia', S.token, {tipo: 'ingreso'}, {texto: 'Comenzar mi jornada'});
+  turno++; MAPA = null; trabajadora(BASE); window.scrollTo(0, 0); MHT.volcar();
 }
 /* el avance siempre a la vista; al tocarlo lleva a la tarea que toca */
 function miAvance(hechas, total, sinHacer) {
@@ -630,7 +644,8 @@ function miAvance(hechas, total, sinHacer) {
   return `<button class="avance ${faltan ? '' : 'completo'}" data-a="${acciones.push(() => { const f = $('#foco'); if (f) f.scrollIntoView({block: 'center', behavior: 'smooth'}); }) - 1}">
     <b class="pc">${pc}%</b><span class="grow"><span class="tit">MI AVANCE</span><span><b>${hechas} de ${total}</b> · ${faltan ? (faltan === 1 ? 'Falta 1' : 'Faltan ' + faltan) : '🎉 No falta ninguna'}${sinHacer ? ' · ✋ ' + sinHacer : ''}</span><i class="riel"><i style="width:${100 * hechas / total}%"></i></i></span></button>`;
 }
-function trabajadora(d) {
+function trabajadora(d0) { BASE = d0; pintarTrabajadora(vistaConCola(d0)); }
+function pintarTrabajadora(d) {
   acciones = []; CTX = {torres: d.torres || [], supervisora: d.supervisora || {}}; conAviso(true);
   const hechas = d.tareas.filter(t => /CONCLUIDA|APROBADA/.test(t.estado)).length, esHoy = d.fecha === d.hoy;
   DIA = d;
@@ -1009,9 +1024,21 @@ function franja(e) {
   else if (e.sinSenal) { r.className = ''; r.textContent = '📴 Sin señal. Sigue trabajando: tus marcas se guardan y se envían solas.'; r.style.display = 'block'; }
   else r.style.display = 'none';
 }
-MHT.onCambio = franja; franja(MHT.estado());
-MHT.onRechazo = l => { INICIO = {}; MAPA = null; aviso('⚠️ ' + (l.length === 1 ? 'Una marca no se pudo guardar: ' : l.length + ' marcas no se pudieron guardar. ') + l[0].error); if (S.token) pintar(); };
-const s0 = MHT.sesion(); if (s0 && s0.token) { S = s0; pintar(); } else acceso();
+const queDijo = e => /cambió|no permitido|Actualiza/i.test(e) ? 'La tarea ya tenía otro estado en el sistema (por ejemplo, ya estaba terminada).' : /sesión/i.test(e) ? 'Tu sesión venció. Ingresa otra vez y vuelve a marcar.' : e;
+function mostrarRechazos() {
+  const l = MHT.rechazos(); if (!l.length || $('#dlg').open) return;
+  if (S.token && S.rol === 'TRABAJADOR' && BASE) { const y = window.scrollY; trabajadora(BASE); window.scrollTo(0, y); }
+  mostrar('⚠️ Una marca no se guardó', l.map(r => `<p><b>${esc(r.texto || 'Una marca')}</b><br>${esc(queDijo(r.error))}</p>`).join('') + '<p>Tu pantalla ya muestra lo que tiene el sistema. Si falta algo, márcalo otra vez.</p>');
+  $('#no').textContent = '✔️ Entendido'; $('#no').onclick = () => { $('#dlg').close(); MHT.entendido(); INICIO = {}; MAPA = null; if (S.token) pintar(); };
+}
+MHT.onCambio = e => { franja(e); if (e.rechazos) mostrarRechazos(); };
+MHT.onEnviada = it => { if (!BASE || it.token !== S.token) return; const x = it.datos;
+  if (it.accion === 'asistencia') { if (x.tipo === 'ingreso') { if (!BASE.ingreso) BASE.ingreso = horaLima24(x.ts); } else if (x.tipo === 'seguir') BASE.salida = ''; else if (!BASE.salida) BASE.salida = horaLima24(x.ts); }
+  else if (it.accion === 'tarea') { const t = BASE.tareas.find(k => k.id === x.id); if (t && t.version < x.version + 1) aplicarMarca(t, x.estado, x.motivo, x.ts, x.version); } };
+MHT.onVacia = () => { if (S.token && S.rol === 'TRABAJADOR') { INICIO = {}; pintar(true); } };
+franja(MHT.estado());
+setInterval(() => { if (MHT.estado().rechazos) mostrarRechazos(); }, 4000);
+const s0 = MHT.sesion(); if (s0 && s0.token) { S = s0; MHT.lista.then(() => pintar()); } else acceso();   // primero se leen las marcas guardadas, luego se pinta
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 let tic = 0;
 setInterval(() => { tic++; if (S.token && S.rol !== 'ADMIN' && (S.rol === 'SUPERVISOR' || tic % 2 === 0) && !P && !M && !REP && !ocupado && !$('#dlg').open && !document.querySelector('details[open]:not(.grupo)')) pintar(true); }, 30000);
