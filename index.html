@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1f2a44"><title>Limpieza MH</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MH Limpieza">
+<style>
+:root{--n:#1f2a44;--g:#5b6475;--l:#e3e6ec;--f:#f5f6f8;--ok:#2f6f55;--w:#9a6a14;--r:#9b3232}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--f);color:var(--n)}
+header{background:var(--n);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+main{max-width:980px;margin:auto;padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card{min-width:0}
+.card{background:#fff;border:1px solid var(--l);border-radius:12px;padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+h2{font-size:17px;margin:0 0 8px}small,.m{color:var(--g)}
+button{font:inherit;min-height:44px;border:1px solid var(--n);border-radius:9px;background:var(--n);color:#fff;padding:8px 14px;cursor:pointer}
+button.s{background:#fff;color:var(--n)}button:disabled{opacity:.45}
+input,select,textarea{font:inherit;width:100%;min-height:44px;border:1px solid #c3c9d4;border-radius:9px;padding:8px 10px;background:#fff;margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.grow{flex:1;min-width:150px}
+.bar{height:10px;background:var(--l);border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.tag{font-size:12px;border-radius:20px;padding:2px 9px;background:var(--l)}.EN_CURSO{background:#fbefd5;color:var(--w)}.CONCLUIDA,.APROBADA{background:#dcefe6;color:var(--ok)}.NO_HECHA,.OBSERVADA{background:#f6dede;color:var(--r)}
+.urg{border:2px solid var(--r)}
+.mapa{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}button.torre{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:#fff;color:var(--n);border:1px solid #c3c9d4;padding:10px}
+button.torre>b{font-size:20px}button.torre{min-width:0;overflow-wrap:anywhere}button.torre.mia{border:3px solid var(--n);background:#eef1f8}button.torre.urg{border:3px solid var(--r)}button.torre .bar{width:100%;display:block}.tag.yo{background:var(--n);color:#fff}
+header .quien{display:flex;align-items:center;gap:8px}.ava{width:36px;height:36px;border-radius:50%;background:#dfe5f2;color:var(--n);display:inline-grid;place-items:center;font-weight:700;object-fit:cover;flex:none}
+.hola{background:linear-gradient(120deg,#1f2a44,#3b4f7d);color:#fff;border:0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.hola small{color:#d7deee}.hola .ava{width:60px;height:60px;font-size:22px}.hola .grow{flex:1;min-width:180px}.reloj{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{flex:1;min-width:100px;background:#fff;color:var(--n);border-color:#c3c9d4}nav button.aqui{background:#e7ecf7;border-color:var(--n);font-weight:700}
+.navdia{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}.navdia .centro{text-align:center}.navdia input{width:auto;max-width:100%}
+button.azul{background:#2d4a7c;border-color:#2d4a7c;color:#fff}button.rojo{background:var(--r);border-color:var(--r);color:#fff}button.verde{background:var(--ok);border-color:var(--ok);color:#fff}
+button.ambar{background:#fbf1da;border-color:#c79a3e;color:#6d4a0a}button.gris{background:#f1f2f5;border-color:#c3c9d4;color:#404858}
+.semana{display:grid;gap:6px;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:8px}.semana button{padding:6px 2px;line-height:1.25;background:#fff;color:var(--n);border-color:#c3c9d4}.semana button.pasado{background:#eceef2;color:#5b6475}
+.semana button.finde{background:#f7efe0}.semana button.hoy{border:2px solid #2d4a7c}.semana button.sel{background:var(--n);color:#fff;border-color:var(--n)}
+.persona{border:1px solid var(--c);border-top:8px solid var(--c);background:var(--t)}.persona h3{margin:0;font-size:16px}.persona .ava{background:var(--c);color:#fff}
+.sec{border-top:1px solid var(--c);margin-top:10px;padding-top:8px}.persona .bar{background:#fff}.acc{display:flex;gap:8px;flex-wrap:wrap}.acc button{flex:1;min-width:130px}
+.pisos{display:grid;gap:3px;margin-top:8px}.pisos div{display:grid;grid-template-columns:52px 1fr 34px;gap:6px;align-items:center;font-size:13px}.pisos i{display:block;height:12px;border-radius:4px;background:#7187b3}
+@media(max-width:520px){.navdia{grid-template-columns:1fr 1fr}.navdia .centro{grid-column:1/-1;grid-row:1}.semana{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body{font-size:16px}
+button{font-weight:600;min-height:48px;border-radius:12px}button:active{transform:scale(.97)}
+button.azul{background:#2d4a7c;border-color:#2d4a7c;color:#fff}button.cielo{background:#e8eef9;border-color:#8fa3cc;color:#1f3763}button.menta{background:#e6f2ec;border-color:#7fb099;color:#20533d}
+button.rosa{background:#f9e9e9;border-color:#cf9595;color:#7d2626}
+header{gap:8px}header button{background:#fff;color:var(--n);border-color:#fff;min-height:44px}header .quien{font-size:14px}
+.bot{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.navdia input{margin:6px 0 0}.navdia>button{min-width:150px}
+.paso{display:flex;align-items:center;gap:10px}.paso i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--n);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.estado{border-radius:12px;padding:12px 14px;margin:12px 0;border:2px solid;display:flex;gap:12px;align-items:center}.estado b{font-size:19px;display:block}.estado>span:first-child{font-size:30px}
+.estado.no{background:#fbeaea;border-color:#b95c5c;color:#7d2626}.estado.pend{background:#fdf2da;border-color:#c79a3e;color:#6d4a0a}.estado.gua{background:#e8f0fb;border-color:#5f7fb8;color:#1f3763}.estado.pub{background:#e3f2e9;border-color:#4d8c6d;color:#1f5038}
+.gente{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));margin-top:10px}
+.persona{border-radius:14px;padding:12px}
+.dias7{display:grid;gap:6px;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:8px}.dias7 button,.dias7 span{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 1px;min-height:68px;font-size:11px;line-height:1.25;min-width:0;border-radius:10px}.dias7 em{font-style:normal;font-size:19px}
+.e-T{background:#e3f2e9!important;border-color:#6a9f84!important;color:#1f5038!important}.e-D{background:#eceef2!important;border-color:#a9b0bd!important;color:#404858!important}.e-V{background:#e5eefb!important;border-color:#7f9ccc!important;color:#1f3763!important}
+.e-M{background:#f9e6e6!important;border-color:#c98686!important;color:#7d2626!important}.e-P{background:#fdf2da!important;border-color:#c79a3e!important;color:#6d4a0a!important}.e-X{background:#d9dbe0!important;border:1px solid #9aa0ab;color:#40444d}
+.elegir{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}button.quienb{background:var(--t);border:2px solid var(--c);color:var(--n);display:flex;gap:8px;align-items:center;text-align:left;padding:6px 10px}
+button.quienb .ava{background:var(--c);color:#fff;width:32px;height:32px;font-size:13px}button.quienb.sel{background:var(--c);color:#fff}button.quienb.sel .ava{background:#fff;color:var(--n)}
+.labor{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--l);border-radius:10px;padding:8px 10px;margin-top:8px}.labor>span{flex:1;min-width:180px}.lugar{margin:16px 0 0;font-size:16px;border-bottom:2px solid var(--c,#c3c9d4);padding-bottom:4px}
+nav button{line-height:1.3}
+.tonos{background:var(--t);border:1px solid var(--c);border-left:8px solid var(--c);border-radius:12px;padding:10px}
+.barrasave{position:sticky;bottom:0;z-index:3;background:#fff;border:1px solid #c3c9d4;border-radius:14px 14px 0 0;box-shadow:0 -4px 14px #1f2a4422;padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.barrasave>span{flex:1;min-width:160px;font-weight:700}.barrasave button{flex:1;min-width:140px}
+.tarea{border-left:8px solid #a9b0bd}.tarea.EN_CURSO{background:#fff;color:var(--n);border-left-color:#c79a3e}.tarea.CONCLUIDA,.tarea.APROBADA{background:#fff;color:var(--n);border-left-color:#4d8c6d}.tarea.NO_HECHA,.tarea.OBSERVADA{background:#fff;color:var(--n);border-left-color:#b95c5c}
+.grande{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:8px}.grande button{min-height:56px;font-size:17px}.grande button.todo{grid-column:1/-1}
+dialog button{min-height:52px}#dc .elegir button{font-size:17px}#dt{font-size:20px}
+#sp{z-index:20;align-content:center;gap:10px;font-weight:700}
+@media(max-width:520px){.labor>span{flex-basis:100%}.labor button{flex:1}.navdia>button{min-width:0}.dias7{grid-template-columns:repeat(4,minmax(0,1fr))}header .nom{display:none}nav button{min-width:30%}.barrasave>span{flex-basis:100%}}
+button.ancho{width:100%}
+.filaenc{display:block;width:100%;text-align:left;margin-bottom:8px;background:#fff;color:var(--n);border-color:#c3c9d4}.filaenc small{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filaenc.ENVIADO{background:#fdf2da;border-color:#c79a3e}.filaenc.VISTO{background:#e8f0fb;border-color:#5f7fb8}.filaenc.HECHO{background:#e3f2e9;border-color:#4d8c6d}
+.encargo{border:3px solid #2d4a7c}.encargo.nuevo{border-color:#c79a3e;background:#fffaf0;box-shadow:0 4px 16px #c79a3e44}
+.chip{border-radius:20px;padding:4px 12px;font-weight:700;font-size:14px;background:#e8f0fb;color:#1f3763}.chip.ENVIADO{background:#c79a3e;color:#fff}
+.dicho{font-size:19px;line-height:1.4;background:#f1f2f5;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.vista{display:block;width:100%;max-height:45vh;object-fit:contain;border-radius:12px;background:#eceef2;margin:8px 0}audio{width:100%;margin:8px 0}
+.dosf{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:10px}
+.elegirf{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px dashed #8fa3cc;background:#f3f6fc;border-radius:14px;padding:14px 6px;cursor:pointer}.elegirf>span{font-size:34px}
+.elegirf input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.elegirf.lleno{border:2px solid #4d8c6d;background:#e3f2e9}.elegirf:focus-within{outline:3px solid #2d4a7c}
+#fab{position:fixed;right:14px;bottom:14px;z-index:5;background:#a32626;border:3px solid #fff;color:#fff;border-radius:40px;font-size:19px;min-height:62px;padding:10px 24px;box-shadow:0 6px 18px #5a1a1a66}
+#fabm{position:fixed;left:14px;bottom:14px;z-index:5;background:#f2cd7e;border:3px solid #fff;color:#3d2c00;border-radius:28px;font-size:15px;line-height:1.2;min-height:62px;padding:8px 16px;box-shadow:0 6px 18px #5a401a55}#fabm.bien{background:#2f6f55;color:#fff}
+.chip.pausa{background:#c79a3e;color:#fff}
+body.conaviso main{padding-bottom:92px}body.conaviso #msg{bottom:92px}
+header #campana{background:#fff;color:var(--n)}header #campana.hay{background:#a32626;border-color:#fff;color:#fff}
+.tiles{display:grid;gap:10px;grid-template-columns:1fr 1fr}.tiles button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:104px;line-height:1.25;background:#fff;color:var(--n);border:2px solid #c3c9d4}.tiles em{font-style:normal;font-size:40px}
+.tiles button.EMERGENCIA{grid-column:1/-1;background:#a32626;border-color:#a32626;color:#fff}.tiles button.URGENTE{background:#fdf2da;border-color:#c79a3e}
+a.llamar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:#20603f;color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;margin-top:8px;text-align:center}
+a.llamar.rojo{background:#a32626}
+.avisos{border:2px solid #c79a3e}.avisos.alerta{border:3px solid #a32626;background:#fff6f6}
+.aviso{border:1px solid var(--l);border-left:8px solid #8fa3cc;border-radius:12px;background:#fff;padding:10px;margin-top:10px}.aviso.URGENTE{border-left-color:#c79a3e}.aviso.EMERGENCIA{border-left-color:#a32626;background:#fdecec}.aviso.RESUELTO{opacity:.7;border-left-color:#4d8c6d;background:#f3f8f5}
+.aviso b.t{font-size:18px}.aviso .bot{margin-top:8px}.aviso a.llamar{margin-top:0;min-height:48px}
+.chip.NUEVO{background:#a32626;color:#fff}.chip.RESUELTO{background:#e3f2e9;color:#1f5038}
+@keyframes suave{0%,100%{box-shadow:0 0 0 0 #c2505000;filter:none}50%{box-shadow:0 0 0 7px #c2505040;filter:brightness(1.18)}}
+header #campana.hay{animation:suave 1.8s ease-in-out infinite}
+.franja{border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:18px;margin-bottom:10px;border:2px solid}.franja.hoy{background:#e3f2e9;border-color:#7fb099;color:#1f5038}
+@keyframes ambar{0%,100%{background:#fdf2da}50%{background:#f8dfa6}}.franja.otro{background:#fdf2da;border-color:#c79a3e;color:#6d4a0a;animation:ambar 2s ease-in-out infinite}.franja button{display:block;margin:8px auto 0}
+@media(prefers-reduced-motion:reduce){header #campana.hay,.franja.otro{animation:none}}
+.ahora{border:3px solid #2d4a7c;background:#f3f6fc}.ahora h2{font-size:22px;margin:4px 0}.ahora>small{font-weight:700;color:#2d4a7c}button.enorme{width:100%;min-height:72px;font-size:24px}
+.extras{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:8px}
+.grupo>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;font-size:18px;cursor:pointer}.grupo>summary::before{content:'▸'}.grupo[open]>summary::before{content:'▾'}.grupo>summary b{flex:1}
+.item{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--l);padding:10px 0}.item details{flex:1;min-width:0}.item summary{cursor:pointer;list-style:none}.item summary b{display:block}.item summary small{display:block}.item summary::after{content:'＋ opciones';font-size:12px;color:#2d4a7c}
+.check.fijo{opacity:.4;border-style:dashed}.check{flex:none;width:52px;height:52px;min-height:52px;border-radius:50%;border:3px solid #8fa3cc;background:#fff;color:#fff;font-size:26px;padding:0;display:grid;place-items:center}
+.item.CONCLUIDA .check,.item.APROBADA .check{background:#2f6f55;border-color:#2f6f55}.item.NO_HECHA .check{background:#fdf2da;border-color:#c79a3e;color:#6d4a0a}.item.OBSERVADA .check{border-color:#b95c5c}.item.CONCLUIDA,.item.APROBADA,.item.NO_HECHA{background:none;color:var(--n)}
+.opciones{display:grid;gap:8px;grid-template-columns:1fr 1fr}.opciones.tres{grid-template-columns:repeat(3,minmax(0,1fr))}button.op{min-height:60px;background:#fff;color:var(--n);border-color:#8fa3cc;line-height:1.25;padding:6px}button.op.ancha{grid-column:1/-1}button.op.verde{background:var(--ok);color:#fff;border-color:var(--ok)}
+.camino{font-size:13px;color:var(--g);margin:0 0 10px}
+.empezar{border:3px solid #2f6f55;background:#f2f9f5;text-align:center}.candado{background:#eceef2;border:2px dashed #a9b0bd;border-radius:12px;padding:16px;text-align:center;font-weight:700;color:#404858}
+.punt{border-radius:10px;padding:10px 12px;margin:8px 0;background:#f1f3f7}.punt.bien{background:#e8f4ee}.punt.mal{background:#fdf1dc}
+.tarea{border-top:1px solid var(--l);padding:12px 0}.tarea small{display:block;margin:2px 0}.tarea button.ancho{margin-top:8px}.tarea summary{font-size:14px;color:#404858;padding:8px 0}
+.ahora.haciendo{border-color:#2f6f55;background:#f2f9f5}.parpadea{animation:suave 2s ease-in-out infinite}@keyframes suave{50%{background:#fdf1dc}}.opc button{margin-top:8px}.detalle{margin-top:12px;border-top:2px solid var(--l);padding-top:10px}.avp,.avt{border:1px solid #c3c9d4;border-radius:12px;padding:10px 12px;margin-top:8px}.avt{background:#eef1f8;border:2px solid #2d4a7c}.avp.fin{background:#e8f4ee;border:2px solid #2f6f55}.pct{font-size:22px}.ahoraen{color:#2d4a7c}
+.avp .ava{background:var(--c);color:#fff;width:40px;height:40px;font-size:14px}.avp:not(.fin){border-top:6px solid var(--c)}.hf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0}.hf .h{color:#20533d}.hf .f{color:#6d4a0a}.hf b{font-size:20px}
+.torres{display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr));margin:4px 0 10px}button.tw{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px;min-height:86px;line-height:1.25;border-radius:12px 12px 4px 4px;border:2px solid}button.tw b{font-size:18px}button.tw span{font-size:17px}button.tw small{color:inherit}
+button.tw.nada,button.zg.nada{background:#eef0f4;border-color:#b9c0cc;color:#2c3444}button.tw.medio,button.zg.medio{background:#fdf0cf;border-color:#c79a3e;color:#5c3f06}button.tw.fin,button.zg.fin{background:#dff1e7;border-color:#2f6f55;color:#1d4a36}
+button.zg{display:block;width:100%;text-align:left;border:2px solid;margin-bottom:8px;padding:10px 12px}button.zg .bar{display:block}button.zg.avance{background:#eef1f8;border-color:#2d4a7c;color:#1f2a44;margin-top:12px;font-size:18px}button.zg.avance small{display:block;color:inherit}button.zg .row{display:flex}.lin{display:flex;gap:8px;border-top:1px solid var(--l);padding:8px 0}
+.elige{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--l)}.elige input{width:26px;height:26px;flex:none}
+.card.listo{border:2px solid #2f6f55;text-align:center}button:disabled{opacity:.55}
+.lugar{margin:18px 0 4px}.tarjeta{border:2px solid #c3c9d4;border-left-width:10px;border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff;scroll-margin:80px}.tarjeta h3{margin:6px 0 2px;font-size:21px}.tarjeta p{margin:4px 0}
+.tarjeta .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1f2a44;color:#fff;font-weight:700;flex:none}.tarjeta .est{font-weight:700}
+.tarjeta.sigue{border-color:#2d4a7c;background:#f1f5fd}.tarjeta.haciendo{border-color:#c79a3e;background:#fdf3d8}.tarjeta.lista{border-color:#2f6f55;background:#d9efe3}.tarjeta.lista .num{background:#2f6f55}.tarjeta.lista .est{color:#1d4a36;font-size:18px}
+.tarjeta.nopudo,.tarjeta.corregir{border-color:#b5651d;background:#fbe9da}.tarjeta.pausa{background:#eceef2}
+.avance{position:sticky;top:70px;z-index:1;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px 16px;margin:10px 0;background:linear-gradient(135deg,#2d4a7c,#3f6db3);color:#fff;box-shadow:0 4px 12px #1f2a4433}
+.avance.completo{background:linear-gradient(135deg,#1d5a40,#2f8a63)}.avance .pc{font-size:38px;line-height:1;min-width:92px}.avance .grow span{display:block;font-size:17px}.avance .tit{font-size:13px!important;letter-spacing:.08em;opacity:.85}
+.avance .riel{display:block;height:10px;border-radius:5px;background:#ffffff40;margin-top:6px;overflow:hidden}.avance .riel i{display:block;height:100%;background:#8fe3b4}.tarjeta{scroll-margin-top:190px!important}
+.lugares{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.lug{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:2px solid #c3c9d4;border-radius:12px;padding:10px 12px;min-height:84px;color:var(--n)}.lug .em{font-size:26px}.lug small{color:#5a6372}.lug.mia{border-color:#2d4a7c;border-width:3px;background:#f1f5fd}
+@media print{header,nav,.noimp,#msg,#fab,#fabm{display:none!important}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.torre{break-inside:avoid}}
+dialog{border:0;border-radius:14px;padding:18px;width:min(92vw,420px)}dialog::backdrop{background:#1f2a4488}
+#sp{position:fixed;inset:0;background:#ffffffbb;display:none;place-items:center;z-index:9}#sp.on{display:grid}
+#sp div{width:44px;height:44px;border:5px solid var(--l);border-top-color:var(--n);border-radius:50%;animation:g .8s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+#msg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;border-radius:10px;padding:10px 16px;display:none;width:max-content;max-width:92vw;z-index:10}
+header{flex-wrap:wrap}#red{display:none;flex:0 0 auto;width:calc(100% + 32px);margin:10px -16px -12px;padding:9px 14px;font-weight:600;text-align:center;background:#fff3cd;color:#664d03;border-top:1px solid #e6cf8a}#red.env{background:#e7f1ff;color:#1f3c6b;border-color:#b6cff5}
+</style></head><body>
+<header><b style="white-space:nowrap">🧹 <span class="nom">Limpieza </span>MH <small id="guard" style="display:none;color:#ffd98a">⏳ Guardando…</small></b><span class="row" style="flex-wrap:nowrap"><span id="quien"></span><button id="campana" style="display:none" aria-label="Ver avisos"></button><button id="mp" style="display:none">🏠 Menú<span class="nom"> principal</span></button></span><div id="red" role="status"></div></header>
+<main id="app"></main>
+<button id="fab" style="display:none">🚨 Avisar</button><button id="fabm" style="display:none">🤒 No puedo<br>continuar</button>
+<div id="sp" role="status"><div></div>Un momento…</div><div id="msg" role="status"></div>
+<dialog id="dlg"><h2 id="dt"></h2><div id="dc"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="s" id="no">Cancelar</button><button id="si">✔️ Confirmar</button></div></dialog>
+<script src="transporte.js"></script>
+<script>
+const VERSION_APP = "1.0";
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let S = {token: '', rol: '', nombre: ''}, ocupado = false, fecha = '', acciones = [];
+function aviso(t) { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(m.t); m.t = setTimeout(() => m.style.display = 'none', 4500); }
+let cola = Promise.resolve(), pendientes = 0, turno = 0, VISTA = '', INICIO = {}, MAPA = null, DIA = null, fallo = false, SEG = false;
+function enviar(accion, datos) {
+  const id = Date.now() + '-' + Math.random().toString(36).slice(2), token = S.token;
+  return MHT.enviar(accion, token, datos, id);
+}
+/* silencio = por detrás: nunca bloquea los botones */
+function llamar(accion, datos, silencio) {
+  if (!silencio) { if (ocupado) return Promise.reject(); ocupado = true; turno++; $('#sp').classList.add('on'); }
+  const fin = () => { if (!silencio) { ocupado = false; $('#sp').classList.remove('on'); } };
+  return cola.then(() => enviar(accion, datos)).then(r => {
+    fin(); if (r.ok) return r.data;
+    if (/sesión/.test(r.error)) { aviso('⚠️ ' + r.error); acceso(); } else if (!silencio) aviso('⚠️ ' + r.error);
+    return Promise.reject({motivo: r.error});
+  }, e => { fin(); if (!silencio) aviso('📡 Sin conexión. Intenta de nuevo.'); return Promise.reject({red: true, motivo: e && e.message}); });
+}
+const guardando = () => { $('#guard').style.display = pendientes ? '' : 'none'; };
+window.addEventListener('beforeunload', e => { if (pendientes) { e.preventDefault(); e.returnValue = ''; } });
+function confirmar(titulo, html, al) {
+  $('#si').style.display = ''; $('#no').textContent = 'Cancelar';
+  $('#dt').textContent = titulo; $('#dc').innerHTML = html || ''; const d = $('#dlg'); d.showModal();
+  $('#si').textContent = '✔️ Sí, confirmar'; $('#si').className = 'verde'; $('#no').textContent = '✖️ No, volver';
+  $('#no').onclick = () => d.close();
+  $('#si').onclick = () => girar(() => { if (al() !== false) d.close(); });
+}
+const hacer = (accion, datos) => llamar(accion, datos).then(r => { if (typeof r === 'string') aviso('✅ ' + r); else aviso('✅ Guardado'); INICIO = {}; MAPA = null; pintar(); }).catch(() => {});
+const b = (txt, fn, cls) => `<button class="${cls || ''}" data-a="${acciones.push(fn) - 1}">${txt}</button>`;
+let esperando = false;
+function girar(fn) {
+  if (ocupado || esperando) return; esperando = true; $('#sp').classList.add('on');
+  setTimeout(() => { try { fn(); } finally { esperando = false; if (!ocupado) $('#sp').classList.remove('on'); } }, 90);
+}
+document.addEventListener('click', e => { const x = e.target.closest('[data-a]'); if (x) girar(acciones[x.dataset.a]); });
+const principal = () => salirPlan(() => { M = null; P = null; SEG = false; REP = null; fecha = ''; pintar(false, true); window.scrollTo(0, 0); });
+$('#mp').onclick = () => girar(principal);
+$('#fab').onclick = () => girar(avisar);
+$('#fabm').onclick = () => girar(() => DIA && DIA.pausa ? yaEstoyBien() : noPuedoContinuar());
+$('#campana').onclick = () => girar(() => salirPlan(() => { M = null; P = null; SEG = false; REP = null; fecha = ''; irAvisos = true; pintar(false, true); }));
+const barra = (h, t) => `<div class="bar" role="progressbar" aria-valuenow="${t ? Math.round(100 * h / t) : 0}"><i style="width:${t ? 100 * h / t : 0}%"></i></div><small>${h} de ${t}</small>`;
+
+/* ---------- ayuda ---------- */
+// clave: [emoji, título, [pasos "emoji texto"], error a evitar]
+const AYUDA = {
+  mascotas: ['🐾', 'Estaciones para mascotas', ['🧤 Guantes puestos', '🪢 Cierra la bolsa sin apretarla', '🗑️ Llévala al contenedor', '🧽 Limpia el tacho', '🛍️ Pon bolsa nueva', '🧼 Lávate las manos'], 'Nunca vacíes la bolsa ni toques el contenido.'],
+  ascensor: ['🛗', 'Ascensor', ['🕒 Elige una hora tranquila', '⚠️ Pon el letrero', '🌀 Aspira los rieles de la puerta', '🔘 Botones y espejo con paño apenas húmedo', '🧹 Al final, el piso'], 'No trabes la puerta con el balde ni eches agua a botones o rieles.'],
+  pasadizo: ['🚪', 'Pasadizos y rellanos', ['👀 Mira si hay algo tirado o roto', '🧽 Zócalos y rincones primero', '🧹 Mopa seca', '💧 Mopa húmeda, por mitades', '🚶 Deja siempre paso libre'], 'No mojes por debajo de las puertas ni muevas cosas de los vecinos.'],
+  escalera: ['🪜', 'Escaleras', ['⚠️ Pon el letrero', '⬇️ Empieza por el piso más alto y baja', '🧹 Barre cada escalón', '💧 Paño húmedo en medio ancho; deja el otro seco', '✋ Limpia el pasamanos'], 'No dejes el balde en un escalón ni bajes de espaldas.'],
+  entrada: ['🏠', 'Entrada y lobby', ['📄 Retira papeles y volantes', '🌀 Sacude o aspira el tapete', '🪟 Vidrios, puerta y manijas', '📞 Intercomunicador', '💧 Al final, el piso'], 'No trapees con el tapete lleno de tierra.'],
+  bano: ['🚻', 'Baños', ['🚪 Toca, avisa y pon el letrero', '🧤 Guantes, ventila y saca la basura', '🟡 Paño amarillo: lavabo, grifos y espejo', '🔴 Paño rojo: solo inodoro y urinario', '🧻 Repón papel y jabón', '✨ Piso al final y déjalo seco'], 'Nunca uses el mismo paño en el inodoro y en el lavabo.'],
+  vestidor: ['🚿', 'Vestidores y duchas', ['🧹 Saca cabellos del desagüe', '🧴 Aplica el producto de abajo hacia arriba', '⏳ Espera lo que dice la etiqueta', '💦 Frota y enjuaga de arriba hacia abajo', '🟦 Bancas y lockers', '🫧 Sin charcos y ventilado'], 'No dejes jabón en el piso: alguien puede resbalar.'],
+  cocina: ['🍳', 'Cocina y comedor', ['🧼 Lávate las manos y usa guantes de cocina', '🟢 Solo paño verde', '🍽️ Retira restos antes de mojar', '🧽 Lava, enjuaga y recién desinfecta', '🚰 Lavadero, grifo y desagüe', '💧 Piso al final'], 'No entres con los guantes del baño.'],
+  tachos: ['🗑️', 'Recoger bolsas y cuarto de desechos', ['🧤 Guantes resistentes y calzado cerrado', '🪢 Cierra las bolsas', '🛒 Al contenedor, sin apretar', '💧 Lava el piso y el desagüe', '🚪 Ventila y cierra'], 'Nunca metas la mano ni aplastes la basura con el pie. Bolsa rota: dentro de otra bolsa.'],
+  contenedor: ['🚛', 'Sacar contenedores (15:00)', ['🗑️ Revisa que no falte ningún depósito', '🔒 Contenedor cerrado', '🚶 Llévalo sin prisa y mirando el paso de autos', '📍 Déjalo en la zona de desechos', '✅ Marca la tarea al subir'], 'No dejes bolsas sueltas fuera del contenedor.'],
+  reciclaje: ['♻️', 'Reciclaje de los viernes (hasta 13:00)', ['🟧 Recoge las bolsas naranjas', '🏷️ Lee el rótulo: departamento y torre', '📒 Anótalo en el cuaderno', '🛍️ Entrega bolsa nueva a ese departamento', '✅ Marca la tarea al subir'], 'No mezcles el reciclaje con la basura ni abras las bolsas.'],
+  parrilla: ['🔥', 'Parrilla después de usar', ['🧊 Comprueba que la ceniza esté fría', '🗑️ Retira restos y bolsas', '🧽 Desengrasa rejilla y mesas', '🚰 Lavadero y desagüe', '💧 Piso sin grasa'], 'No botes ceniza caliente ni grasa por el desagüe.'],
+  salon: ['🎉', 'Salones, bar y coworking', ['👀 Busca daños y toma foto', '🗑️ Retira la basura', '🟦 Mesas y sillas', '🪟 Vidrios', '💧 Piso al final'], 'No muevas ni botes objetos personales.'],
+  ninos: ['🧸', 'Salón de niños y parque', ['🔍 Busca vidrios y piezas rotas', '🗑️ Retira la basura', '🧽 Limpia juegos con producto apto para niños', '💦 Enjuaga y seca', '📸 Informa lo que esté roto'], 'Nunca dejes producto fuerte sin enjuagar en los juegos.'],
+  cine: ['🎬', 'Cine', ['💡 Enciende las luces', '🍿 Retira restos de butacas y piso', '🌀 Aspira', '🪑 Revisa manchas en butacas', '🗑️ Tachos con bolsa nueva'], 'No rocíes líquidos sobre la pantalla ni los equipos.'],
+  gimnasio: ['🏋️', 'Gimnasio', ['🧴 Producto en el paño', '✊ Agarres, asientos y barras', '🖥️ Pantallas casi en seco', '🪞 Espejos', '💧 Piso sin sudor'], 'No rocíes directo sobre las máquinas.'],
+  cancha: ['🎾', 'Canchas de tenis y squash', ['🍂 Retira hojas y residuos', '🧹 Barre con escoba suave', '🥅 Revisa malla, red o vidrio', '🟦 Bancas y manijas', '📸 Informa daños'], 'En squash, no dejes el piso húmedo.'],
+  estacionamiento: ['🅿️', 'Estacionamientos y rampas', ['🦺 Chaleco puesto', '🚧 Coloca conos', '🧹 Barre y recoge', '🛢️ Aceite: cúbrelo con absorbente', '🗑️ El absorbente usado va aparte'], 'No eches agua sobre el aceite: se esparce.'],
+  exterior: ['🌿', 'Alameda, jardines y accesos', ['🍂 Recoge objetos', '🧹 Barre hacia un punto', '🥄 Usa el recogedor', '🕳️ Revisa que las rejillas no estén tapadas', '🗑️ Vacía papeleras'], 'No empujes hojas ni arena al desagüe.'],
+  vidrios: ['🪟', 'Vidrios y espejos', ['🪶 Quita el polvo', '🧴 Producto en el paño', '⬇️ De arriba hacia abajo', '📏 Para lo alto, mango largo desde el piso', '👀 Revisa mirando de costado'], 'No te subas a sillas ni barandas.'],
+  pisos: ['🧹', 'Barrer, mopear y aspirar', ['⚠️ Letrero antes de mojar', '🧹 En seco primero', '🪣 Un balde limpia y otro enjuaga', '↔️ Por mitades, dejando paso', '✅ Retira el letrero cuando seque'], 'No mojes un piso lleno de polvo.'],
+  derrame: ['🚨', 'Orina, vómito o derrame', ['⚠️ Señaliza para que nadie pise', '🧤 Guantes', '🧻 Absorbe y bótalo en bolsa cerrada', '🧽 Limpia y después desinfecta', '📸 Foto de cómo quedó y ciérralo en la app'], 'No lo esparzas con la mopa del resto del piso.'],
+  roto: ['🔺', 'Vidrio roto u objeto peligroso', ['🚧 Aleja a las personas', '🧤 Guantes resistentes', '🥄 Recoge con recogedor, no con la mano', '📦 En envase rígido y rotulado', '📸 Avisa a la supervisora'], 'Nunca lo metas suelto en una bolsa.'],
+  dano: ['📸', 'Reportar un daño', ['🛑 No intentes repararlo', '📸 Toma una foto clara, sin personas', '🎙️ Explica dónde es con un audio corto', '📤 Envíalo desde la tarea'], 'No lo dejes para mañana.'],
+  letrero: ['🔤', 'Letrero de la torre', ['👀 Mira si está roto o flojo', '🪶 Quita el polvo', '🧽 Paño apenas húmedo, sin rayar', '🟦 Seca', '📸 Avisa si falta o está dañado'], 'No te subas a sillas ni muros para alcanzarlo.'],
+  general: ['🧽', 'Limpieza general', ['👀 Mira la zona antes de empezar', '🗑️ Retira la basura', '⬇️ De arriba hacia abajo', '💧 El piso al final', '✅ Revisa y marca'], 'No uses un envase sin etiqueta.']
+};
+const SEGURIDAD = [['🎨 Color de los paños', '🔴 inodoro y urinario · 🟡 lavabo y grifos · 🔵 mesas y zonas generales · 🟢 cocina'], ['☠️ Nunca mezclar', 'Cloro con ácido (antisarro) o con amoníaco suelta gases peligrosos. Un producto a la vez.'],
+  ['😮‍💨 Si te arde o te mareas', 'Sal del lugar y avisa. Ventila solo si es seguro.'], ['🏷️ Envase sin etiqueta', 'No lo uses: apártalo y avisa.'], ['⚡ Cable pelado', 'No uses el equipo y avisa.']];
+const POR_LABOR = [[/letrero/, 'letrero'], [/mascotas/, 'mascotas'], [/contenedores a la zona/, 'contenedor'], [/reciclaje/i, 'reciclaje'], [/bolsas de los depósitos|cuarto de tachos|papeleras/, 'tachos'], [/parrilla/, 'parrilla'], [/orina|derrame/, 'derrame'], [/vidrios rotos/, 'roto'], [/Reportar/, 'dano'],
+  [/vidrios y espejos/, 'vidrios'], [/Barrer|Trapear|Aspirar|Fregado/, 'pisos'], [/peldaños/, 'escalera'], [/ascensor/, 'ascensor'], [/vestidores/, 'vestidor'], [/baños|Reponer/, 'bano'], [/cocina/, 'cocina'], [/cine/, 'cine'], [/niños|parque/, 'ninos'],
+  [/fiestas/, 'salon'], [/tenis|squash/, 'cancha'], [/gimnasio/, 'gimnasio'], [/hojas/, 'exterior']];
+const POR_ZONA = {'Letrero': 'letrero', 'Calle': 'exterior', 'Estación de mascotas': 'mascotas', 'Ascensor': 'ascensor', 'Pasadizo': 'pasadizo', 'Escalera': 'escalera', 'Lobby': 'entrada', 'Recepción / Lobby': 'entrada', 'Acceso': 'entrada', 'Baños': 'bano', 'Vestidor': 'vestidor', 'Cocinas / kitchenettes': 'cocina',
+  'Cafetería / Comedor': 'cocina', 'Cuarto de tachos': 'tachos', 'Parrilla': 'parrilla', 'Salón SUM': 'salon', 'Bar': 'salon', 'Coworking': 'salon', 'Oficina': 'salon', 'Sala de actividad': 'salon', 'Salón de niños': 'ninos', 'Parque de diversiones': 'ninos',
+  'Cine': 'cine', 'Gimnasio': 'gimnasio', 'Cancha de tenis': 'cancha', 'Cancha de squash': 'cancha', 'Estacionamiento': 'estacionamiento', 'Rampa vehicular': 'estacionamiento', 'Alameda': 'exterior', 'Jardín': 'exterior', 'Pasadizo exterior': 'exterior', 'Rampa peatonal': 'exterior'};
+const temaDe = t => (POR_LABOR.find(x => x[0].test(t.labor)) || [])[1] || POR_ZONA[t.tipo] || 'general';
+const fichaHTML = k => { const a = AYUDA[k]; return `<ol style="padding-left:0;list-style:none;margin:0">${a[2].map(p => `<li style="padding:6px 0;border-bottom:1px solid var(--l);font-size:17px">${p}</li>`).join('')}</ol><p style="color:var(--r)">🚫 ${a[3]}</p>
+  <button class="s" type="button" data-leer="${k}">🔊 Escuchar</button>`; };
+const bloque = (titulo, cuerpo) => `<details style="border-top:1px solid var(--l);padding:8px 0"><summary style="min-height:32px"><b>${titulo}</b></summary>${cuerpo}</details>`;
+const biblioteca = () => Object.keys(AYUDA).map(k => bloque(AYUDA[k][0] + ' ' + AYUDA[k][1], fichaHTML(k))).join('');
+const seguridad = () => bloque('🦺 Seguridad', SEGURIDAD.map(s => `<p><b>${s[0]}</b><br>${s[1]}</p>`).join(''));
+function mostrar(titulo, html) {
+  $('#dt').textContent = titulo; $('#dc').innerHTML = html; $('#si').style.display = 'none'; $('#no').textContent = '✖️ Cerrar';
+  $('#no').onclick = () => { window.speechSynthesis && speechSynthesis.cancel(); $('#dlg').close(); }; $('#dlg').showModal(); $('#dlg').scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const x = e.target.closest('[data-leer]'); if (!x) return;
+  if (!window.speechSynthesis) return aviso('Este celular no puede leer en voz alta');
+  const a = AYUDA[x.dataset.leer], v = new SpeechSynthesisUtterance([a[1], ...a[2], 'Evita esto. ' + a[3]].join('. ').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, ''));
+  v.lang = 'es-PE'; speechSynthesis.cancel(); speechSynthesis.speak(v);
+});
+const ayudaTrabajador = () => mostrar('❓ Ayuda', bloque('📱 Cómo uso la app', '<p>🟢 Al llegar: <b>Comenzar mi jornada</b><br>▶️ En cada tarea: <b>Empezar</b> y al acabar <b>Terminé</b><br>✅ Al terminar una labor: toca <b>TERMINÉ</b> o su círculo ⭕<br>↩️ Si te equivocaste: tócalo otra vez en <b>Ya marcadas</b><br>✋ Si no se pudo: <b>No pude</b> y di por qué<br>📷 🎙️ Sin señal: toma la foto con la cámara y súbela después desde tu galería<br>🚨 ¿Viste algo raro o alguien herido? Toca <b>Avisar</b><br>📩 Si te llega un <b>encargo</b>, míralo y toca <b>Visto</b> o <b>Hecho</b><br>🚨 Urgente: toca <b>Voy</b> y, al terminar, manda la foto<br>📶 Sin señal en el sótano: marca cuando subas<br>🏁 Con todo hecho: <b>Completé mi jornada</b></p>') + seguridad() + biblioteca());
+const ayudaSupervisora = () => mostrar('❓ Ayuda de supervisión',
+  bloque('🗓️ Planificar la semana', '<p>1️⃣ <b>Planificar semana</b><br>2️⃣ Copia la anterior si te sirve<br>3️⃣ Marca quién trabaja o descansa<br>4️⃣ En <b>Labores</b>, toca a la persona y agrega con el buscador<br>5️⃣ Revisa los avisos 🔔<br>6️⃣ <b>Publicar</b>. Lo ya iniciado no se pierde.</p>') +
+  bloque('☀️ Cada día', '<p>👀 Mira el avance de cada persona<br>🔔 <b>Avisos</b> del personal: arriba del inicio. Marque Visto o Resuelto<br>📩 Algo puntual: <b>Enviar encargo</b> en la tarjeta de la persona<br>📝 Si alguien falta: <b>Registrar ausencia</b><br>🚨 Si reportan algo: <b>Nueva urgencia</b><br>👍 👎 Aprueba u observa lo concluido<br>🔑 Si olvidan su clave: <b>Olvidó su clave</b></p>') +
+  bloque('✅ Cómo revisar un trabajo', '<p>Revisa con la persona, no a sus espaldas. Di qué salió bien, muestra el punto que falló y acuerden cómo corregirlo. Usa la foto de antes y después, sin personas.</p>') +
+  bloque('🧑‍🎓 Persona nueva (5 días)', '<p>1️⃣ Conocer el lugar y la seguridad<br>2️⃣ Pisos, muebles y vidrios, acompañada<br>3️⃣ Baños y productos<br>4️⃣ Hace una zona sola y la revisan juntas<br>5️⃣ Recorrido completo</p><p>En cada tarea: <b>yo muestro → lo hacemos juntas → tú haces y yo acompaño → tú haces y yo reviso</b>. Si necesita un día más, dáselo.</p>') +
+  seguridad() + '<h2 style="margin-top:12px">📚 Cómo se hace cada labor</h2>' + biblioteca());
+
+/* ---------- mapa del condominio ---------- */
+let M = null;
+const EMOJI_GRUPO = {'Club House': '🏛️', 'Amenidades': '🎡', 'Servicios': '🧰', 'Sótanos': '🅿️', 'Exteriores': '🌿', 'Residuos': '🗑️'};
+function abrirConMapa(pintarVista) {
+  if (!MAPA) return llamar('mapa').then(r => { MAPA = M = r; pintarVista(); window.scrollTo(0, 0); }).catch(() => {});
+  M = MAPA; pintarVista(); window.scrollTo(0, 0);
+  const v = turno, donde = VISTA;
+  llamar('mapa', {}, true).then(r => { MAPA = r; if (v === turno && VISTA === donde && !$('#dlg').open) { M = r; pintarVista(); } }).catch(() => {});
+}
+function abrirMapa() { abrirConMapa(verMapa); }
+const unir = zs => [...new Set(zs.flatMap(z => z.gente))].sort();
+const fichas = nombres => nombres.map(n => `<span class="tag${n === S.nombre ? ' yo' : ''}">${esc(n)}</span>`).join(' ') || '<small>Hoy sin labores</small>';
+const listaZonas = zs => zs.map(z => `<div style="border-top:1px solid var(--l);padding:7px 0">${z.urgente ? '🚨 ' : ''}<b>${esc(z.nombre)}</b><br>${z.externo ? '<small>🤝 Personal externo</small>' : fichas(z.gente)}${z.total ? ` <small>· ${z.hechas} de ${z.total}</small>` : ''}</div>`).join('');
+function cuadro(titulo, clave, zs, detalle) {
+  const tot = zs.reduce((a, z) => a + z.total, 0), ok = zs.reduce((a, z) => a + z.hechas, 0);
+  return `<button class="torre${zs.some(z => z.mia) ? ' mia' : ''}${zs.some(z => z.urgente) ? ' urg' : ''}" data-a="${acciones.push(() => mostrar(titulo, listaZonas(zs))) - 1}">
+    <b>${clave}</b>${detalle ? `<small>${detalle}</small>` : ''}<span>${fichas(unir(zs))}</span>${tot ? `<span class="bar"><i style="width:${100 * ok / tot}%"></i></span>` : ''}</button>`;
+}
+function verMapa() {
+  acciones = [];
+  const etapas = [...new Set(M.torres.map(t => t.etapa))], comunes = M.zonas.filter(z => !z.torre), grupos = [...new Set(comunes.map(z => z.grupo))];
+  $('#app').innerHTML = menu('mapa') + `<div class="card"><h2>🗺️ Condominio Magna Haus</h2><p class="m">📅 ${fechaLarga(M.fecha)} · Toca un cuadro para ver sus zonas y quién las limpia hoy. Esquema, no está a escala.</p>
+    <div class="bot noimp">${b('🔄 Actualizar', () => { MAPA = null; abrirMapa(); }, 'cielo')}${b('🖨️ Imprimir', () => window.print(), 'gris')}</div>
+    <p><small>🛗 ascensores · 🔥 parrilla · 💻 coworking · 🕳️ ducto · 🗑️ cuarto de desechos</small><br><small><b>Borde grueso:</b> te toca hoy · <b>Borde rojo:</b> urgencia</small></p></div>` +
+    etapas.map(e => `<div class="card"><h2>🏘️ Etapa ${esc(e)}</h2><div class="mapa">${M.torres.filter(t => t.etapa === e).map(t =>
+      cuadro('🏢 Torre ' + t.id, esc(t.id), M.zonas.filter(z => z.torre === t.id), `${t.dptos} dptos · 🛗${t.asc}${t.parrilla === 'SI' ? ' 🔥' : ''}${t.cowork === 'SI' ? ' 💻' : ''}${t.ducto === 'SI' ? ' 🕳️' : ''}${t.cuarto === 'SI' ? ' 🗑️' : ''}`)).join('')}</div></div>`).join('') +
+    `<div class="card"><h2>🌳 Zonas comunes</h2><div class="mapa">${grupos.map(g => { const zs = comunes.filter(z => z.grupo === g);
+      return cuadro((EMOJI_GRUPO[g] || '📍') + ' ' + g, (EMOJI_GRUPO[g] || '📍') + ' ' + esc(g), zs, zs.length === 1 ? '1 zona' : zs.length + ' zonas'); }).join('')}</div></div>`;
+}
+
+/* ---------- lugares: todo lo que hay y quién lo limpia hoy ---------- */
+const LUGARES = [
+  ['🏊 Agua y bienestar', {'Piscina': '🏊', 'Jacuzzi': '♨️', 'Sauna': '🧖', 'Cuarto técnico': '⚙️', 'Gimnasio': '🏋️', 'Sala de actividad': '🧘', 'Vestidor': '🚿', 'Baños': '🚻'}],
+  ['🎾 Deportes', {'Cancha de tenis': '🎾', 'Cancha de squash': '🏸'}],
+  ['🎉 Salones y recreación', {'Cine': '🎬', 'Salón SUM': '🎉', 'Bar': '🍸', 'Salón de niños': '🧸', 'Parque de diversiones': '🎡', 'Parrilla': '🔥', 'Cafetería / Comedor': '☕', 'Cocinas / kitchenettes': '🍳'}],
+  ['🏛️ Recepción y oficinas', {'Recepción / Lobby': '🛎️', 'Oficina': '🗂️'}],
+  ['🏢 Dentro de las torres', {'Lobby': '🚪', 'Ascensor': '🛗', 'Pasadizo': '🧹', 'Escalera': '🪜', 'Coworking': '💻'}],
+  ['🌳 Exteriores y accesos', {'Alameda': '🌳', 'Pasadizo exterior': '🛤️', 'Acceso': '🚧', 'Calle': '🛣️', 'Estación de mascotas': '🐕', 'Jardín': '🌿', 'Rampa peatonal': '♿', 'Rampa vehicular': '🚗'}],
+  ['🅿️ Estacionamientos y depósitos', {'Estacionamiento': '🅿️', 'Depósitos': '📦'}],
+  ['🗑️ Residuos', {'Cuarto de tachos': '🗑️'}]];
+let LUG_TODO = false;
+function abrirLugares() { LUG_TODO = S.rol !== 'TRABAJADOR'; abrirConMapa(verLugares); }
+function verLugares() {
+  acciones = [];
+  const mias = M.zonas.filter(z => z.mia), todo = LUG_TODO, conocidos = new Set(LUGARES.flatMap(g => Object.keys(g[1])));
+  const grupos = LUGARES.concat([['📍 Otros', Object.fromEntries([...new Set(M.zonas.map(z => z.tipo).filter(t => t && !conocidos.has(t)))].map(t => [t, '📍']))]]);
+  const chip = (tipo, em) => { const zs = M.zonas.filter(z => z.tipo === tipo); if (!zs.length) return '';
+    return `<button class="lug${zs.some(z => z.mia) ? ' mia' : ''}" data-a="${acciones.push(() => mostrar(em + ' ' + tipo, listaZonas(zs))) - 1}"><span class="em">${em}</span><b>${esc(tipo)}</b><small>${zs.length}</small></button>`; };
+  $('#app').innerHTML = menu('lugares') + `<div class="card"><h2>📍 Lugares de Magna Haus</h2><p class="m">Todo lo que hay en el condominio. Toca uno para ver sus zonas y quién las limpia hoy.</p>
+    <p><small><b>Borde grueso:</b> incluye algo que te toca hoy</small></p></div>` +
+    (S.rol === 'TRABAJADOR' ? `<div class="card"><h2>🧹 Mis lugares de hoy</h2>${mias.length ? listaZonas(mias) : '<p>Hoy no tienes lugares asignados.</p>'}${b(todo ? '▲ Ocultar el resto' : '▼ Ver todo el condominio', () => { LUG_TODO = !LUG_TODO; verLugares(); }, 'cielo ancho')}</div>` : '') +
+    (todo ? grupos.map(g => { const h = Object.entries(g[1]).map(([t, e]) => chip(t, e)).join(''); return h ? `<div class="card"><h2>${g[0]}</h2><div class="lugares">${h}</div></div>` : ''; }).join('') : '');
+}
+
+/* ---------- edificios ---------- */
+function abrirEdificios() { abrirConMapa(verEdificios); }
+function verEdificios() {
+  acciones = [];
+  const T = M.torres, suma = k => T.reduce((a, t) => a + (Number(t[k]) || 0), 0), si = v => v === 'SI' ? '✅ Sí' : '— No';
+  $('#app').innerHTML = menu('edif') + `<div class="card"><h2>🏢 Edificios de Magna Haus</h2><p>🚪 <b>${suma('dptos')}</b> departamentos · 🏘️ <b>${T.length}</b> torres · 🛗 <b>${suma('asc')}</b> ascensores · 🔥 <b>${T.filter(t => t.parrilla === 'SI').length}</b> torres con parrilla · 💻 <b>${T.filter(t => t.cowork === 'SI').length}</b> con coworking</p><small>SS = sótano</small></div>` +
+    [...new Set(T.map(t => t.etapa))].map(e => `<h2>🏘️ Etapa ${esc(e)}</h2><div class="grid">${T.filter(t => t.etapa === e).map(t => { const max = Math.max(1, ...t.pisos.map(p => p[1]));
+      return `<div class="card"><div class="row"><h2 class="grow" style="margin:0">Torre ${esc(t.id)}</h2><span class="tag">🚪 ${esc(t.dptos)} dptos</span></div>
+        <p>🛗 Ascensores: <b>${esc(t.asc)}</b><br>💻 Coworking: ${si(t.cowork)}<br>🔥 Parrilla: ${si(t.parrilla)}<br>🕳️ Ducto: ${si(t.ducto)}</p>
+        <details><summary title="Departamentos por piso">📊 Distribución por piso</summary><div class="pisos">${t.pisos.slice().reverse().map(p => `<div><span>${p[0] === 'SS' ? 'SS' : 'Piso ' + p[0]}</span><span><i style="width:${100 * p[1] / max}%"></i></span><b>${p[1]}</b></div>`).join('')}</div></details></div>`; }).join('')}</div>`).join('') + pie();
+}
+
+function acceso() {
+  MHT.limpiarSesion(); M = null; P = null; SEG = false; REP = null; S = {token: ''}; VISTA = ''; INICIO = {}; MAPA = null; DIA = null; turno++; ABIERTOS = {}; AQUI = null; FOTO = ''; fotoDe = ''; cambios = false; acciones = []; $('#quien').textContent = ''; $('#mp').style.display = 'none'; $('#campana').style.display = 'none'; conAviso(false);
+  $('#app').innerHTML = `<div class="card" style="max-width:380px;width:100%;margin:30px auto"><h2>🧹 Limpieza Magna Haus</h2><p>Escribe tu documento y tu clave.</p>
+    <label>🪪 Tipo de documento<select id="td"><option>DNI</option><option>CE</option><option>PASAPORTE</option></select></label>
+    <label>🔢 Número de documento<input id="nd" inputmode="numeric" autocomplete="username"></label>
+    <label>🔒 Clave<input id="cl" type="password" inputmode="numeric" autocomplete="current-password"></label>
+    ${b('Entrar', () => llamar('login', {tipo: $('#td').value, doc: $('#nd').value.trim(), clave: $('#cl').value}).then(r => { S = r; r.cambiarClave ? nuevaClave() : pintar(); }).catch(() => {}), 'azul')}<p class="m">¿No puedes entrar? Avisa a tu supervisora.</p><p class="m" style="font-size:12px;opacity:.6">Versión ${VERSION_APP}</p></div>`;
+}
+function nuevaClave() {
+  $('#app').innerHTML = `<div class="card"><h2>🔑 Crea tu PIN</h2><p class="m">De 4 a 6 números. No uses tu documento.</p><input id="p1" type="password" inputmode="numeric" aria-label="PIN nuevo"><input id="p2" type="password" inputmode="numeric" aria-label="Repite el PIN">
+   ${b('Guardar PIN', () => { if ($('#p1').value !== $('#p2').value) return aviso('Los PIN no coinciden'); confirmar('¿Guardar tu PIN?', '', () => { llamar('cambiarClave', {clave: $('#p1').value}).then(() => { S.cambiarClave = false; pintar(); }).catch(() => {}); }); })}</div>`;
+}
+/* ---------- presentación ---------- */
+const DIA_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const dF = f => new Date(f + 'T12:00:00Z');
+const may = s => s.charAt(0).toUpperCase() + s.slice(1);
+const fechaLarga = f => may(`${DIA_L[dF(f).getUTCDay()]} ${dF(f).getUTCDate()} de ${MES[dF(f).getUTCMonth()]} de ${dF(f).getUTCFullYear()}`);
+const fechaCorta = f => may(`${DIA_L[dF(f).getUTCDay()].slice(0, 3)} ${dF(f).getUTCDate()} ${MES[dF(f).getUTCMonth()].slice(0, 3)}`);
+const horaLima = () => new Date().toLocaleTimeString('es-PE', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima'});
+const horaLima24 = () => new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima'});
+const hoyLima = () => new Date().toLocaleDateString('en-CA', {timeZone: 'America/Lima'});
+setInterval(() => { document.querySelectorAll('.reloj').forEach(e => e.textContent = horaLima()); document.querySelectorAll('.crono').forEach(e => e.textContent = enMin(lleva({minutos: +e.dataset.m, tramo: e.dataset.t}))); }, 10000);
+let FOTO = '', fotoDe = '';
+const TONOS = [['#4a6399', '#eef2fb'], ['#4f7d66', '#eef7f2'], ['#8f6c38', '#fbf5ea'], ['#7d5a8a', '#f6f0f9'], ['#3f7882', '#ecf6f7'], ['#955757', '#faf0f0'], ['#667236', '#f4f6e9'], ['#5c6185', '#f0f1f7'], ['#8a5a44', '#f9f1ed'], ['#4d5a66', '#eef1f4']];
+let GENTE = [];
+const tono = n => { if (!GENTE.includes(n)) GENTE.push(n); const t = TONOS[GENTE.indexOf(n) % TONOS.length]; return `--c:${t[0]};--t:${t[1]}`; };
+/* "APELLIDO APELLIDO NOMBRE" → "Nombre" */
+const corto = n => { const p = String(n).trim().split(/\s+/), x = p.length > 2 ? p[2] : p[0]; return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); };
+const miNombre = () => S.corto || corto(S.nombre);
+const iniciales = n => { const p = String(n).trim().split(' '); return p.length > 1 ? (p[0][0] + p[1][0]).toUpperCase() : p[0].slice(0, 3); };
+const misIniciales = () => S.rol === 'TRABAJADOR' && S.nombre.trim().split(/\s+/).length > 2 ? (miNombre()[0] + S.nombre.trim()[0]).toUpperCase() : iniciales(S.nombre);
+const avatar = () => FOTO ? `<img class="ava" src="${FOTO}" alt="Tu foto" title="Tu foto">` : `<span class="ava" title="${esc(S.nombre)} (aún sin foto)">${esc(misIniciales())}</span>`;
+function cabeza() { $('#quien').innerHTML = `<span class="quien">${avatar()}<span class="nom">${esc(S.rol === 'TRABAJADOR' ? miNombre() : S.nombre)}</span></span>`; $('#mp').style.display = ''; }
+function saludo(hoy) {
+  const t = S.rol === 'SUPERVISOR' ? ['Bienvenida, Sra. ' + (S.corto || S.nombre), 'Supervisora de Limpieza'] : S.rol === 'ADMIN' ? ['Bienvenidos', 'Junta Directiva'] : ['Hola, ' + miNombre() + ' 👋', 'Personal de limpieza'];
+  return `<div class="card hola">${avatar()}<div class="grow"><h2 style="margin:0">${esc(t[0])}</h2><small>${t[1]}</small><br><small>📅 ${fechaLarga(hoy)}</small></div><div class="reloj" title="Hora de Lima">${horaLima()}</div></div>`;
+}
+function menu(aqui) {
+  VISTA = aqui;
+  const ir = fn => () => salirPlan(() => { M = null; P = null; SEG = false; REP = null; fn(); });
+  const items = [['inicio', '🏠 Inicio', principal, 'Menú principal'],
+    ...(S.rol === 'SUPERVISOR' ? [['seguimiento', '📋 Seguimiento', ir(() => { SEG = true; pintar(false, true); window.scrollTo(0, 0); }), 'Cómo va cada persona'], ['semana', '🗓️ Semana', ir(() => abrirSemana()), 'Planificar la semana']] : []),
+    ['mapa', '🗺️ Mapa', ir(abrirMapa), 'Quién limpia cada torre hoy'], ['lugares', '📍 Lugares', ir(abrirLugares), 'Todo lo que hay en el condominio y quién lo limpia hoy'], ['edif', '🏢 Edificios', ir(abrirEdificios), 'Departamentos por piso, ascensores, parrillas y coworking'],
+    ['ayuda', '❓ Ayuda', () => S.rol === 'SUPERVISOR' ? ayudaSupervisora() : ayudaTrabajador(), 'Cómo se usa y cómo se hace']];
+  return `<nav>${items.map(i => `<button title="${i[3]}" class="${i[0] === aqui ? 'aqui' : ''}" data-a="${acciones.push(i[2]) - 1}">${i[1]}</button>`).join('')}</nav>`;
+}
+document.addEventListener('change', e => { if (e.target.id === 'cal' && e.target.value) { fecha = e.target.value; pintar(); } });
+function pintar(silencio, rapido) {
+  if (S.token && !S.cambiarClave) MHT.guardarSesion(S);
+  cabeza();
+  if (fotoDe !== S.token) { const t = S.token; fotoDe = t; FOTO = ''; setTimeout(() => { if (S.token !== t) return; llamar('yo', {}, true).then(r => { FOTO = r.foto; cabeza(); document.querySelectorAll('.hola .ava').forEach(e => e.outerHTML = avatar()); }).catch(() => {}); }, 1500); }
+  const clave = fecha || 'hoy', render = S.rol === 'TRABAJADOR' ? trabajadora : S.rol === 'SUPERVISOR' ? supervisora : junta;
+  const accion = S.rol === 'TRABAJADOR' ? 'miDia' : S.rol === 'SUPERVISOR' ? 'tablero' : 'resumen';
+  const guardar = d => { INICIO[clave] = d; return d; };
+  const repintar = d => { const y = window.scrollY; render(d); window.scrollTo(0, y); };
+  if (rapido && INICIO[clave]) { render(INICIO[clave]); silencio = true; }
+  if (!silencio) return llamar(accion, {fecha}).then(guardar).then(render).catch(() => {});
+  const v = turno;
+  llamar(accion, {fecha}, true).then(d => { if (v === turno && !pendientes && /^(inicio|seguimiento)$/.test(VISTA) && !$('#dlg').open) repintar(guardar(d)); }).catch(() => {});
+}
+function miFoto() {
+  confirmar('🖼️ Mi foto', '<input id="fp" type="file" accept="image/*" aria-label="Foto">', () => {
+    const f = $('#fp').files[0]; if (!f) { aviso('Elige una foto'); return false; }
+    const im = new Image(); im.onload = () => { const k = Math.min(1, 480 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); hacer('fotoPerfil', {mime: 'image/jpeg', base64: c.toDataURL('image/jpeg', .8).split(',')[1]}); };
+    im.src = URL.createObjectURL(f);
+  });
+}
+const pie = () => `<div class="bot noimp">${b('🖼️ Mi foto', miFoto, 'gris')}${b('🔄 Actualizar', () => pintar(), 'gris')}${b('🚪 Salir', () => confirmar('¿Cerrar sesión?', '', () => { llamar('salir').then(acceso).catch(() => {}); }), 'gris')}</div>`;
+const dias = (f, hoy) => `<div class="franja ${f === hoy ? 'hoy' : 'otro'}">${f === hoy ? '📅 HOY · ' + fechaLarga(f) : '⚠️ Estás viendo otro día<br><small>' + fechaLarga(f) + '</small>' + b('📍 Volver a hoy', () => { fecha = ''; pintar(); }, 'verde')}</div>
+  <div class="navdia"><button class="cielo" title="Ver el día anterior" data-a="${acciones.push(() => mover(f, -1)) - 1}">◀ Día anterior</button>
+  <div class="centro"><input type="date" id="cal" value="${f}" aria-label="Elegir fecha" title="Abrir calendario"></div>
+  <button class="cielo" title="Ver el día siguiente" data-a="${acciones.push(() => mover(f, 1)) - 1}">Día siguiente ▶</button></div>`;
+function mover(f, n) { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); fecha = d.toISOString().slice(0, 10); pintar(false, true); }
+
+const ETIQ = {PAUSADA: '⏸️ En pausa', PENDIENTE: '⏳ Por hacer', EN_CURSO: '🧹 Haciendo', CONCLUIDA: '✅ Hecha', APROBADA: '👍 Aprobada', NO_HECHA: '✋ No se pudo', OBSERVADA: '👀 Corregir'};
+/* ---------- avisos ---------- */
+const AVISO = {HERIDO: ['🚑', 'Persona herida', 'EMERGENCIA'], PLAGA: ['🐀', 'Plaga (rata, cucaracha)', 'URGENTE'], DESMONTE: ['🧱', 'Desmonte o basura indebida', 'URGENTE'],
+  MALOGRADO: ['💡', 'Algo malogrado', 'NORMAL'], PROPIO_CAIDA: ['🤕', 'Me caí / accidente', 'EMERGENCIA', true], PROPIO_MAL: ['🤒', 'Me siento mal', 'URGENTE', true], PROPIO_FAMILIA: ['🏠', 'Emergencia familiar', 'URGENTE', true], PROPIO_OTRO: ['✏️', 'No puedo continuar', 'URGENTE', true],
+  ENCONTRE: ['👜', 'Encontré o vi algo', 'NORMAL']};
+const EST_AVISO = {NUEVO: '📤 Enviado', VISTO: '👀 Visto', RESUELTO: '✅ Resuelto'};
+let CTX = {torres: [], supervisora: {}}, irAvisos = false;
+const tel = (num, texto, cls) => num ? `<a class="llamar ${cls || ''}" href="tel:${esc(num)}">📞 ${esc(texto)}</a>` : '';
+const llamadas = () => tel(CTX.supervisora.celular, 'Llamar a la supervisora') + tel('106', 'SAMU 106 (ambulancia)', 'rojo') + tel('116', 'Bomberos 116', 'rojo') + tel('105', 'Policía 105', 'rojo');
+let AQUI = null;   // lugar de la tarea que le toca
+const ventana = (titulo, html) => { if ($('#dlg').open) $('#dlg').close(); mostrar(titulo, html); };
+const opcion = (texto, fn, cls) => b(texto, fn, 'op ' + (cls || ''));
+const BASURA = ['🧱 Cemento o piedras', '🛋️ Muebles o cosas grandes', '🛍️ Bolsas fuera de lugar', '🗑️ Otra basura'];
+function avisar() {
+  ventana('🚨 ¿Qué pasó?', `<div class="tiles">${Object.keys(AVISO).filter(k => !AVISO[k][3]).map(k => `<button class="${AVISO[k][2]}" data-a="${acciones.push(() => k === 'HERIDO' ? herido() : k === 'DESMONTE' ? queEs(k) : dondeZona({k: k})) - 1}"><em>${AVISO[k][0]}</em>${AVISO[k][1]}</button>`).join('')}</div>`);
+}
+function herido() {
+  ventana('🚑 Primero llama', `<p><b>Pide ayuda ahora.</b> No muevas a la persona y no le tomes fotos.</p>${llamadas()}
+    <div style="margin-top:14px">${b('📝 Ya llamé: registrar el aviso', () => dondeZona({k: 'HERIDO'}), 'gris ancho')}</div>`);
+}
+const camino = s => [AVISO[s.k][0] + ' ' + AVISO[s.k][1], s.que, s.etapa ? 'Etapa ' + s.etapa : s.area, s.torre ? 'Torre ' + s.torre.id : '', s.piso].filter(Boolean).join(' › ');
+function pasoAviso(s, pregunta, opciones, atras, cols) {
+  ventana(pregunta, `<p class="camino">${esc(camino(s))}</p><div class="opciones ${cols || ''}">${opciones}</div><div style="margin-top:10px">${b('⬅️ Atrás', atras, 'gris ancho')}</div>`);
+}
+const queEs = k => pasoAviso({k: k}, '¿Qué es?', BASURA.map(x => opcion(x, () => dondeZona({k: k, que: x}))).join(''), avisar);
+function dondeZona(s) {
+  const atajo = AQUI && CTX.torres.find(t => t.id === AQUI);
+  pasoAviso(s, '📍 ¿Dónde es?', (atajo ? opcion(`📌 Donde estoy: Torre ${atajo.id}`, () => dondePiso({...s, etapa: atajo.etapa, torre: atajo}), 'verde ancha') : '') +
+    ['1', '2', '3'].map(e => opcion('🏘️ Etapa ' + e, () => dondeTorre({...s, etapa: e}))).join('') +
+    opcion('🏛️ Club House', () => dondeArea({...s, area: 'Club House'}, ['Baños', 'Cocina', 'Salón o bar', 'Cine', 'Gimnasio', 'Canchas', 'Parrilla', 'Piscina (alrededor)', 'Pasadizo', 'Otro'])) +
+    opcion('🅿️ Estacionamiento', () => dondeSotano({...s, area: 'Estacionamiento'})) +
+    opcion('🌿 Calle o jardines', () => dondeArea({...s, area: 'Exteriores'}, ['Calle La Malva', 'Óvalo y puerta principal', 'Ingreso Nicolás Rodrigo', 'Alameda', 'Jardines', 'Estación de mascotas'])),
+    () => s.k === 'DESMONTE' ? queEs(s.k) : avisar());
+}
+const dondeTorre = s => pasoAviso(s, '🏢 ¿Qué torre?', CTX.torres.filter(t => t.etapa === s.etapa).map(t => opcion('Torre ' + t.id, () => dondePiso({...s, torre: t}))).join(''), () => dondeZona({k: s.k, que: s.que}), 'tres');
+const dondePiso = s => pasoAviso(s, '🔢 ¿Qué piso?', [...new Set(['SS', ...s.torre.pisos])].map(p => opcion(p === 'SS' ? 'Sótano (SS)' : 'Piso ' + p, () => dondeSitio({...s, piso: p === 'SS' ? 'Sótano SS' : 'Piso ' + p, n: p}))).join(''), () => dondeTorre({k: s.k, que: s.que, etapa: s.etapa}), 'tres');
+function dondeSitio(s) {
+  const t = s.torre, sitios = ['🚪 Pasadizo', '🪜 Escalera de emergencia', '🛗 Ascensor', t.ducto === 'SI' ? '🕳️ Ducto' : '', t.cuarto === 'SI' && s.n === 'SS' ? '🗑️ Cuarto de desechos' : '', s.n === '1' ? '🏠 Lobby o entrada' : '', '📍 Otro sitio'].filter(Boolean);
+  pasoAviso(s, '📌 ¿En qué sitio?', sitios.map(x => opcion(x, () => formAviso(s, x.replace(/^\S+\s/, '')))).join(''), () => dondePiso(s));
+}
+const dondeArea = (s, sitios) => pasoAviso(s, '📌 ¿En qué sitio?', sitios.map(x => opcion(x, () => formAviso(s, x))).join(''), () => dondeZona({k: s.k, que: s.que}));
+const dondeSotano = s => pasoAviso(s, '🅿️ ¿Qué estacionamiento?', ['1', '2', '3'].map(e => ['1', '2', '3'].map(n => opcion(`Etapa ${e}<br>Sótano ${n}`, () => formAviso(s, `Etapa ${e}, sótano ${n}`))).join('')).join(''), () => dondeZona({k: s.k, que: s.que}), 'tres');
+function formAviso(s, sitio, previo) {
+  previo = previo || {};
+  const k = s.k, a = AVISO[k], donde = [s.etapa ? 'Etapa ' + s.etapa : s.area, s.torre ? 'Torre ' + s.torre.id : '', s.piso, sitio].filter(Boolean).join(' · ');
+  if ($('#dlg').open) $('#dlg').close();
+  confirmar(`${a[0]} ${a[1]}`, `<p class="dicho">📍 <b>${esc(donde)}</b>${s.que ? '<br>' + esc(s.que) : ''}</p>
+    <div class="dosf">${k === 'HERIDO' ? '' : elegirArchivo('ef', '📷', 'Foto', 'image/*')}${elegirArchivo('ea', '🎙️', 'Audio', 'audio/*')}</div>
+    <textarea id="et" maxlength="200" rows="2" placeholder="Algo más (opcional)" aria-label="Qué viste">${esc(previo.texto || '')}</textarea>
+    ${k === 'ENCONTRE' ? '<p>👜 No revises el contenido: entrégalo a tu supervisora.</p>' : ''}`, () => {
+      const ff = ($('#ef') && $('#ef').files[0]) || previo.ff, fa = $('#ea').files[0] || previo.fa, escrito = $('#et').value.trim();
+      if (fa && fa.size > 5000000) { aviso('El audio es muy largo. Graba uno más corto.'); return false; }
+      const texto = [s.que ? s.que.replace(/^\S+\s/, '') : '', escrito].filter(Boolean).join('. ');
+      const revisar = (foto, audio) => {
+        $('#dlg').close();
+        confirmar('¿Enviar este aviso?', `<p class="dicho">${a[0]} <b>${esc(a[1])}</b><br>📍 ${esc(donde)}${texto ? '<br>' + esc(texto) : ''}</p>${foto ? `<img class="vista" src="${foto}" alt="Foto del aviso">` : ''}${audio ? `<audio controls src="${audio}"></audio>` : ''}`,
+          () => { enviarAvisoCon({tipo: k, lugar: donde, texto: texto, foto: partes(foto), audio: partes(audio)}); });
+        $('#si').textContent = '📤 Sí, enviar'; $('#no').textContent = '↩️ Corregir';
+        $('#no').onclick = () => { $('#dlg').close(); formAviso(s, sitio, {texto: escrito, ff: ff, fa: fa}); };
+      };
+      const conAudio = foto => { if (!fa) return revisar(foto, ''); const r = new FileReader(); r.onload = () => revisar(foto, r.result); r.readAsDataURL(fa); };
+      ff ? comprimir(ff, conAudio) : conAudio('');
+      return false;
+    });
+  $('#si').textContent = '➡️ Revisar'; $('#no').textContent = '⬅️ Cambiar lugar';
+  $('#no').onclick = () => s.torre ? dondeSitio(s) : dondeZona({k: s.k, que: s.que});
+  [['ef', previo.ff], ['ea', previo.fa]].forEach(x => { const l = $('#l' + x[0]); if (x[1] && l) { l.classList.add('lleno'); l.querySelector('small').textContent = '✔️ Listo (toca para cambiar)'; } });
+}
+function enviarAvisoCon(datos) {
+  llamar('enviarAviso', datos).then(m => { aviso('✅ ' + m); pintar(); }).catch(e => { if (!e) return; mostrar('📵 El aviso NO se envió',
+    `<p><b>Llama por teléfono</b> a tu supervisora${e.red ? ' o sube donde haya señal y vuelve a intentar' : ''}.</p>${tel(CTX.supervisora.celular, 'Llamar a la supervisora')}<div style="margin-top:12px">${b('🔁 Volver a intentar', () => { $('#dlg').close(); enviarAvisoCon(datos); }, 'azul ancho')}</div>
+    <p><small>Motivo: ${esc(e.motivo || 'sin conexión')}</small></p>`); });
+}
+function abrirAviso(x) {
+  llamar('verAviso', {id: x.id}).then(m => mostrar(AVISO[x.tipo][0] + ' ' + x.lugar, `${m.foto ? `<img class="vista" src="${m.foto}" alt="Foto del aviso">` : ''}${m.audio ? `<audio controls src="${m.audio}"></audio>` : ''}${x.texto ? `<p class="dicho">${esc(x.texto)}</p>` : ''}`)).catch(() => {});
+}
+const fichaAviso = (x, sup) => `<div class="aviso ${x.nivel} ${x.estado}"><div class="row"><b class="t grow">${AVISO[x.tipo][0]} ${AVISO[x.tipo][1]}</b><span class="chip ${x.estado}">${sup && x.estado === 'NUEVO' ? '🔔 Nuevo' : EST_AVISO[x.estado]}</span></div>
+  <div>📍 <b>${esc(x.lugar)}</b></div>${x.texto ? `<div>${esc(x.texto)}</div>` : ''}<small>${sup ? '👤 ' + esc(x.quien) + ' · ' : ''}🕒 ${x.fecha === hoyLima() ? '' : fechaCorta(x.fecha) + ' '}${x.hora}</small>
+  <div class="bot">${x.foto || x.audio ? b('▶️ Ver ' + trae(x), () => abrirAviso(x), 'azul') : ''}${sup && x.estado !== 'RESUELTO' ? tel(x.celular, 'Llamar') +
+    (x.estado === 'NUEVO' ? b('👀 Visto', () => confirmar('¿Marcar como visto?', '<p>' + esc(x.quien) + ' sabrá que ya lo leyó.</p>', () => { hacer('responderAviso', {id: x.id, estado: 'VISTO'}); }), 'cielo') : '') +
+    (AVISO[x.tipo][3] ? b('🔄 Repartir', () => abrirRepartir(x.persona), 'azul') : '') +
+    b('✅ Resuelto', () => confirmar('¿Está resuelto?', '<p>' + esc(AVISO[x.tipo][1]) + ' · ' + esc(x.lugar) + '</p>', () => { hacer('responderAviso', {id: x.id, estado: 'RESUELTO'}); }), 'verde') : ''}</div></div>`;
+function bandeja(lista) {
+  const abiertos = lista.filter(x => x.estado !== 'RESUELTO'), hechos = lista.filter(x => x.estado === 'RESUELTO');
+  return `<div id="avisos" class="card avisos${abiertos.some(x => x.nivel === 'EMERGENCIA') ? ' alerta' : ''}"><h2>🔔 Avisos del personal (${abiertos.length})</h2>${abiertos.map(x => fichaAviso(x, true)).join('') || '<small>No hay avisos pendientes.</small>'}
+    ${hechos.length ? `<details style="margin-top:10px"><summary>✅ Resueltos hoy (${hechos.length})</summary>${hechos.map(x => fichaAviso(x, true)).join('')}</details>` : ''}</div>`;
+}
+function campana(lista) {
+  const n = lista.filter(x => x.estado !== 'RESUELTO').length, c = $('#campana');
+  c.style.display = ''; c.textContent = '🔔 ' + n; c.className = n ? 'hay' : '';
+}
+function conAviso(si) { $('#fabm').style.display = 'none'; $('#fab').style.display = si ? '' : 'none'; document.body.classList.toggle('conaviso', si); }
+
+/* ---------- encargos ---------- */
+const ENC = {ENVIADO: ['📤', 'Enviado'], VISTO: ['👀', 'Visto'], HECHO: ['✅', 'Hecho']};
+const trae = e => [e.foto ? '🖼️ foto' : '', e.audio ? '🔊 audio' : ''].filter(Boolean).join(' y ');
+const comprimir = (file, listo) => {
+  const im = new Image();
+  im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); listo(c.toDataURL('image/jpeg', .75)); };
+  im.onerror = () => aviso('⚠️ No se pudo leer la foto');
+  im.src = URL.createObjectURL(file);
+};
+const partes = url => url ? {mime: url.slice(5, url.indexOf(';')), base64: url.split(',')[1]} : null;
+const elegirArchivo = (id, emoji, titulo, tipo) => `<label class="elegirf" id="l${id}"><span>${emoji}</span><b>${titulo}</b><small>Toca aquí</small><input id="${id}" type="file" accept="${tipo}" aria-label="${titulo}"></label>`;
+document.addEventListener('change', e => {
+  const l = e.target.closest('.elegirf'); if (!l) return;
+  const f = e.target.files[0]; l.classList.toggle('lleno', !!f); l.querySelector('small').textContent = f ? '✔️ Listo (toca para cambiar)' : 'Toca aquí';
+});
+$('#dlg').addEventListener('close', () => document.querySelectorAll('#dc audio').forEach(a => a.pause()));
+function nuevoEncargo(p, previo) {
+  previo = previo || {};
+  confirmar('📩 Encargo para ' + p.nombre,
+    `<div class="dosf">${elegirArchivo('ef', '📷', 'Foto', 'image/*')}${elegirArchivo('ea', '🎙️', 'Audio', 'audio/*')}</div>
+     <label>✏️ Lugar y qué hacer<textarea id="et" maxlength="200" rows="3" placeholder="Ej.: puerta del lobby torre B2, limpiar vidrio">${esc(previo.texto || '')}</textarea></label>`, () => {
+      const ff = $('#ef').files[0] || previo.ff, fa = $('#ea').files[0] || previo.fa, texto = $('#et').value.trim();
+      if (!ff && !fa && !texto) { aviso('Agrega una foto, un audio o escribe qué hacer'); return false; }
+      if (fa && fa.size > 5000000) { aviso('El audio es muy largo. Graba uno más corto.'); return false; }
+      const revisar = (foto, audio) => {
+        $('#dlg').close();
+        confirmar('¿Enviar este encargo a ' + p.nombre + '?',
+          `${foto ? `<img class="vista" src="${foto}" alt="Foto del encargo">` : ''}${audio ? `<audio controls src="${audio}"></audio>` : ''}${texto ? `<p class="dicho">${esc(texto)}</p>` : ''}`,
+          () => { hacer('enviarEncargo', {persona: p.id, texto: texto, foto: partes(foto), audio: partes(audio)}); });
+        $('#si').textContent = '📤 Sí, enviar'; $('#no').textContent = '↩️ Corregir';
+        $('#no').onclick = () => { $('#dlg').close(); nuevoEncargo(p, {ff: ff, fa: fa, texto: texto}); };
+      };
+      const conAudio = foto => { if (!fa) return revisar(foto, ''); const r = new FileReader(); r.onload = () => revisar(foto, r.result); r.readAsDataURL(fa); };
+      ff ? comprimir(ff, conAudio) : conAudio('');
+      return false;
+    });
+  $('#si').textContent = '➡️ Revisar';
+  [['ef', previo.ff], ['ea', previo.fa]].forEach(x => { if (x[1]) { const l = $('#l' + x[0]); l.classList.add('lleno'); l.querySelector('small').textContent = '✔️ Listo (toca para cambiar)'; } });
+}
+function abrirEncargo(e, quien) {
+  llamar('verEncargo', {id: e.id}).then(m => mostrar('📩 ' + (quien || 'Encargo de tu supervisora'),
+    `${m.foto ? `<img class="vista" src="${m.foto}" alt="Foto del encargo">` : ''}${m.audio ? `<audio controls src="${m.audio}"></audio>` : ''}${e.texto ? `<p class="dicho">${esc(e.texto)}</p>` : ''}${m.fotoHecho ? `<p><b>✅ Así quedó</b></p><img class="vista" src="${m.fotoHecho}" alt="Así quedó">` : ''}`)).catch(() => {});
+}
+function hechoEncargo(e) {
+  confirmar('✅ ¿Ya está hecho?', `<p>Si quieres, envía una foto de cómo quedó.</p><div class="dosf">${elegirArchivo('eh', '📷', 'Foto (opcional)', 'image/*')}</div>`, () => {
+    const f = $('#eh').files[0], enviar = foto => hacer('responderEncargo', {id: e.id, estado: 'HECHO', foto: partes(foto)});
+    if (f) comprimir(f, enviar); else enviar('');
+  });
+}
+const encargosTrabajador = lista => lista.filter(e => e.estado !== 'HECHO').map(e => `<div class="card encargo${e.estado === 'ENVIADO' ? ' nuevo' : ''}">
+  <div class="row"><h2 class="grow" style="margin:0">📩 Encargo de tu supervisora</h2><span class="chip ${e.estado}">${e.estado === 'ENVIADO' ? '🔔 Nuevo' : '👀 Visto'}</span></div>
+  ${e.texto ? `<p class="dicho">${esc(e.texto)}</p>` : ''}<small>🕒 ${e.hora}</small>
+  <div class="grande">${e.foto || e.audio ? b('▶️ Ver ' + trae(e), () => abrirEncargo(e), 'azul todo') : ''}
+    ${e.estado === 'ENVIADO' ? b('👀 Visto', () => confirmar('¿Avisar que ya lo viste?', '', () => { hacer('responderEncargo', {id: e.id, estado: 'VISTO'}); }), 'cielo') : ''}
+    ${b('✅ Hecho', () => hechoEncargo(e), 'verde' + (e.estado === 'ENVIADO' ? '' : ' todo'))}</div></div>`).join('');
+const encargosTarjeta = (p, esHoy) => (p.encargos || []).map(e => `<button class="filaenc ${e.estado}" data-a="${acciones.push(() => abrirEncargo(e, 'Encargo para ' + p.nombre)) - 1}">
+    <span>${ENC[e.estado][0]} <b>${ENC[e.estado][1]}</b> · ${e.hora}</span><small>${esc(e.texto || 'Ver ' + trae(e))}</small></button>`).join('') +
+  (esHoy ? b('📩 Enviar encargo', () => nuevoEncargo(p), 'azul ancho') : '');
+
+/* ---------- bolsas ---------- */
+const BOLSA = ['⚫ negras', '⚪ blancas', '🟧 naranjas'];
+const bolsas = n => n.map((q, i) => q ? `${q} ${BOLSA[i]}` : '').filter(Boolean).join(' · ') || 'ninguna';
+function tarjetaBolsas(x, esHoy) {
+  if (!x.necesita.some(q => q) && !x.entregado.some(q => q)) return '';
+  return `<div class="card"><h2>🛍️ Mis bolsas</h2><p>Necesitas: <b>${bolsas(x.necesita)}</b><br>Te entregaron: <b>${bolsas(x.entregado)}</b></p>${x.falta ? '<p>⚠️ Avisaste que faltan.</p>' : ''}
+    ${esHoy && x.porConfirmar ? `<div class="row">${b('✅ Recibí', () => confirmar('¿Recibiste tus bolsas?', '<p>' + bolsas(x.entregado) + '</p>', () => { hacer('recibirBolsas', {ok: true}); }))}${b('⚠️ No me llegaron completas', () => confirmar('¿Avisar que faltan bolsas?', '', () => { hacer('recibirBolsas', {ok: false}); }), 's')}</div>` : ''}</div>`;
+}
+const campos = n => BOLSA.map((c, i) => `<label>${c}<input id="bl${i}" type="number" min="0" max="500" inputmode="numeric" value="${n[i]}"></label>`).join('');
+const leidas = () => ({negras: +$('#bl0').value, blancas: +$('#bl1').value, naranjas: +$('#bl2').value});
+function lineaBolsas(p, esHoy) {
+  const x = p.bolsas, falta = x.necesita.map((q, i) => Math.max(0, q - x.entregado[i]));
+  if (!x.necesita.some(q => q) && !x.entregado.some(q => q)) return '';
+  return `<p>🛍️ ${bolsas(x.necesita)}${x.falta ? ' · ⚠️ <b>dice que le faltan</b>' : !falta.some(q => q) ? ' · ✅ entregadas' : ''}</p>${esHoy ? b('🛍️ Entregar bolsas', () => confirmar('Entregar a ' + p.nombre, campos(falta), () => { hacer('entregarBolsas', {persona: p.id, ...leidas()}); }), 'ambar') : ''}`;
+}
+function totalSemana() {
+  const t = [0, 0, 0];
+  P.datos.tareas.filter(x => x[0]).forEach(x => {
+    const z = zonaDe(x[1]); if (!z) return;
+    const r = P.catalogo.bolsas.find(r => r.clave === (x[2] === 'LB00' ? 'tipo:' + z.tipo : x[2])), dias = x[3].split('1').length - 1;
+    if (r) r.n.forEach((q, i) => t[i] += q * dias);
+  });
+  return t;
+}
+function tarjetaDotacion() {
+  return `<div class="card"><h2 class="paso"><i>4</i>🛍️ Bolsas de la semana</h2><p>Para lo planificado: <b>${bolsas(totalSemana())}</b></p>
+    <details><summary>⚙️ Cuántas bolsas usa cada labor</summary><small>Cantidades de partida: corrígelas según lo que se use de verdad.</small>${P.catalogo.bolsas.map(r => `<div class="row" style="border-top:1px solid var(--l);padding:6px 0"><span class="grow">${esc(r.concepto)}<br><small>${bolsas(r.n)}</small></span>${b('✏️ Cambiar', () => confirmar(r.concepto, campos(r.n), () => { const v = leidas(); llamar('guardarBolsas', {clave: r.clave, ...v}).then(() => { r.n = [v.negras, v.blancas, v.naranjas]; aviso('✅ Guardado'); semana(); }).catch(() => {}); }), 'cielo')}</div>`).join('')}</details></div>`;
+}
+
+let ABIERTOS = {};
+const ordenNatural = (a, c) => a.localeCompare(c, 'es', {numeric: true});
+// orden de recorrido dentro de la torre: sótano, entrada, pisos, ascensor, escalera
+const recorrido = z => { const p = z.match(/Pasadizo (\d+)/); return /\bSS\b|sótano/i.test(z) ? 0 : /^(Lobby|Letrero)/.test(z) ? 0.5 : p ? +p[1] : /^Ascensor/.test(z) ? 40 : /^Escalera/.test(z) ? 50 : 20; };
+const hecha = t => /CONCLUIDA|APROBADA/.test(t.estado);
+const enCurso = t => t.estado === 'EN_CURSO';
+const lleva = t => t.minutos + (t.tramo ? Math.max(0, enMin24(horaLima24()) - enMin24(t.tramo)) : 0);
+const enMin24 = h => +String(h).slice(0, 2) * 60 + +String(h).slice(3, 5);
+const tiempos = t => t.inicio && t.fin ? `⏱️ ${t.inicio} a ${t.fin} · <b>${enMin(t.minutos)}</b>` : '';
+let ULTIMA = '', REP = null, DET = false;
+/* se pinta al toque y se guarda por detrás, en orden; si falla, se avisa y se recarga */
+function marcar(t, estado, motivo) {
+  const envio = {id: t.id, version: t.version, estado, motivo};
+  const ya = horaLima24();
+  if (estado === 'EN_CURSO') { t.inicio = t.inicio || ya; t.tramo = ya; t.fin = ''; ULTIMA = ''; }
+  else { if (t.estado === 'EN_CURSO') { t.minutos = lleva(t); t.fin = ya; t.tramo = ''; } ULTIMA = estado === 'CONCLUIDA' ? t.id : ''; }
+  t.estado = estado; t.version++; t.motivo = motivo || (estado === 'EN_CURSO' && t.motivo) || ''; turno++; pendientes++; MAPA = null; guardando();
+  const y = window.scrollY; trabajadora(DIA); window.scrollTo(0, y); MHT.guardarDia(DIA, fecha);
+  const foco = $('#foco'); if (foco) foco.scrollIntoView({block: 'nearest'});
+  cola = cola.then(() => enviar('tarea', envio)).then(r => { if (!r.ok) { fallo = true; aviso('⚠️ No se guardó: ' + r.error); } }, () => { fallo = true; aviso('📡 Sin conexión: la tarea NO se guardó. Márcala otra vez.'); })
+    .then(() => { pendientes--; guardando(); if (!pendientes && fallo) { fallo = false; INICIO = {}; pintar(); } });
+}
+const ficha = t => `<p class="dicho">${t.emoji} ${esc(t.labor)}<br>📍 <b>${esc(t.zona)}</b></p>`;
+const empezar = t => () => confirmar('¿Empezar esta tarea?', ficha(t), () => { marcar(t, 'EN_CURSO'); });
+const terminar = t => () => confirmar('¿Terminaste?', ficha(t), () => { marcar(t, 'CONCLUIDA'); });
+const rectificar = t => () => confirmar('¿Rectificar esta tarea?', ficha(t) + '<p>Volverá a «haciendo» para que completes lo que faltó.</p>', () => { marcar(t, 'EN_CURSO'); });
+const MOTIVOS_NO = ['🔒 Puerta cerrada', '👥 Zona ocupada', '🧴 Falta material', '⏰ No alcanzó el tiempo'];
+const noPude = t => () => {
+  const confirmarMotivo = m => confirmar('¿Marcar «No pude»?', ficha(t) + '<p>' + esc(m) + '</p>', () => { marcar(t, 'NO_HECHA', m); });
+  ventana('✋ ¿Por qué no se pudo?', `<div class="opc">${MOTIVOS_NO.map(m => b(m, () => { $('#dlg').close(); confirmarMotivo(m.replace(/^\S+\s/, '')); }, 'cielo ancho')).join('')}${b('✏️ Otro motivo', () => { $('#dlg').close(); confirmar('¿Por qué no se pudo?', '<textarea id="mo" aria-label="Motivo" maxlength="120"></textarea>', () => { const m = $('#mo').value.trim(); if (!m) { aviso('Escribe el motivo'); return false; } marcar(t, 'NO_HECHA', m); }); }, 'gris ancho')}</div>`);
+};
+const comoSeHace = t => () => { const k = temaDe(t); mostrar(AYUDA[k][0] + ' ' + AYUDA[k][1], (t.pasos.length ? '<p><b>✔️ Al terminar, revisa</b></p><ul>' + t.pasos.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : '') + fichaHTML(k)); };
+/* Una sola lista: todas las tareas iguales, numeradas y en su sitio; el color y la palabra dicen cómo está cada una. */
+const ESTADO_TARJETA = {PENDIENTE: ['porhacer', 'POR HACER'], EN_CURSO: ['haciendo', '🧹 HACIENDO'], CONCLUIDA: ['lista', '✅ TERMINADO'], APROBADA: ['lista', '👍 APROBADO'],
+  NO_HECHA: ['nopudo', '✋ NO SE PUDO'], OBSERVADA: ['corregir', '👀 CORREGIR'], PAUSADA: ['pausa', '⏸️ EN PAUSA']};
+function tarjetaTarea(t, n, o) {
+  const e = ESTADO_TARJETA[t.estado] || ESTADO_TARJETA.PENDIENTE, sigue = t === o.sigue;
+  const como = b('💡 ¿Cómo?', comoSeHace(t), 'gris'), np = b('✋ No pude', noPude(t), 'ambar');
+  let botones = '';
+  if (o.activo && t.estado === 'EN_CURSO')
+    botones = b('✅ TERMINÉ', terminar(t), 'verde enorme') + `<div class="extras">${b('📷 Foto', () => archivo(t, 'image/*'), 'cielo') + b('🎙️ Audio', () => archivo(t, 'audio/*'), 'cielo') + como + np}</div>`;
+  else if (o.activo && (t.estado === 'PENDIENTE' || t.estado === 'OBSERVADA'))
+    botones = o.curso ? `<button class="gris enorme" disabled>▶️ EMPEZAR</button><small>Primero termina: <b>${esc(o.curso.zona)}</b></small>`
+      : b('▶️ EMPEZAR', empezar(t), 'azul enorme') + `<div class="extras">${como + np}</div>`;
+  else if (o.activo && (t.estado === 'CONCLUIDA' || t.estado === 'NO_HECHA') && !o.curso)
+    botones = b('↩️ Me equivoqué o faltó algo', rectificar(t), 's ancho');
+  const foco = t === o.curso || (!o.curso && sigue) ? 'id="foco"' : '';
+  return `<div class="tarjeta ${e[0]} ${sigue ? 'sigue' : ''}" ${foco}><div class="row"><span class="num">${n}</span><span class="grow est">${sigue ? '👉 SIGUE' : e[1]}</span>${t.prioridad === 'A' ? '<span class="tag">❗ Importante</span>' : ''}</div>
+    <h3>${esc(t.zona)}</h3><p>${t.de ? '<b>➕ Apoyo a ' + esc(corto(t.de)) + '</b><br>' : ''}${t.emoji} ${esc(t.labor)}${t.hora ? ' · ⏰ ' + t.hora : ''}</p>
+    ${t.estado === 'OBSERVADA' || (t.estado === 'EN_CURSO' && t.motivo) ? `<p class="dicho">👀 Corregir: ${esc(t.motivo)}</p>` : ''}${t.estado === 'NO_HECHA' && t.motivo ? `<p>${esc(t.motivo)}</p>` : ''}
+    ${t.estado === 'EN_CURSO' ? `<p class="dicho">Empezaste ${t.inicio} · ⏱️ <b class="crono" data-m="${t.minutos}" data-t="${t.tramo}">${enMin(lleva(t))}</b></p>` : ''}${hecha(t) && tiempos(t) ? `<p>${tiempos(t)}</p>` : ''}${botones}</div>`;
+}
+function tarjetasTareas(tareas, esHoy, activo) {
+  const lugar = t => t.torre ? 'Torre ' + t.torre : 'Zonas comunes';
+  const orden = [...tareas].sort((a, c) => ordenNatural(lugar(a), lugar(c)) || recorrido(a.zona) - recorrido(c.zona) || ordenNatural(a.zona, c.zona));
+  const curso = esHoy ? orden.find(enCurso) : null, libres = orden.filter(t => t.estado === 'PENDIENTE' || t.estado === 'OBSERVADA'), ya = horaLima24();
+  const sigue = activo && !curso ? libres.find(t => t.estado === 'OBSERVADA') || libres.find(t => t.hora && t.hora <= ya) || libres.find(t => !t.hora || t.hora <= ya) : null;
+  AQUI = (curso || sigue || {}).torre || null;
+  if (!tareas.length) return '<div class="card">No tienes tareas este día.</div>';
+  const o = {activo: activo, curso: curso, sigue: sigue};
+  let antes = '';
+  return orden.map((t, i) => {
+    const g = lugar(t), titulo = g !== antes ? `<h2 class="lugar">${g === 'Zonas comunes' ? '🌳' : '🏢'} ${g}</h2>` : '';
+    antes = g; return titulo + tarjetaTarea(t, i + 1, o);
+  }).join('');
+}
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.k; if (k) ABIERTOS[k] = e.target.open; }, true);
+/* se ve al instante y se guarda por detrás; va en la misma cola que las tareas, así llega antes que ellas */
+function comenzarJornada() {
+  const d = DIA; d.ingreso = horaLima24(); turno++; pendientes++; MAPA = null; guardando(); trabajadora(d); window.scrollTo(0, 0); MHT.guardarDia(d, fecha);
+  const falla = m => { fallo = true; aviso(m); };
+  cola = cola.then(() => enviar('asistencia', {tipo: 'ingreso'})).then(r => { if (!r.ok) falla('⚠️ No se guardó tu ingreso: ' + r.error); }, () => falla('📡 Sin conexión: tu ingreso NO se guardó. Toca «Comenzar mi jornada» otra vez.'))
+    .then(() => { pendientes--; guardando(); if (pendientes) return; if (fallo) { fallo = false; INICIO = {}; pintar(); } else pintar(true); });
+}
+/* el avance siempre a la vista; al tocarlo lleva a la tarea que toca */
+function miAvance(hechas, total, sinHacer) {
+  const pc = Math.floor(100 * hechas / total), faltan = total - hechas - sinHacer;
+  return `<button class="avance ${faltan ? '' : 'completo'}" data-a="${acciones.push(() => { const f = $('#foco'); if (f) f.scrollIntoView({block: 'center', behavior: 'smooth'}); }) - 1}">
+    <b class="pc">${pc}%</b><span class="grow"><span class="tit">MI AVANCE</span><span><b>${hechas} de ${total}</b> · ${faltan ? (faltan === 1 ? 'Falta 1' : 'Faltan ' + faltan) : '🎉 No falta ninguna'}${sinHacer ? ' · ✋ ' + sinHacer : ''}</span><i class="riel"><i style="width:${100 * hechas / total}%"></i></i></span></button>`;
+}
+function trabajadora(d) {
+  acciones = []; CTX = {torres: d.torres || [], supervisora: d.supervisora || {}}; conAviso(true);
+  const hechas = d.tareas.filter(t => /CONCLUIDA|APROBADA/.test(t.estado)).length, esHoy = d.fecha === d.hoy;
+  DIA = d;
+  const activo = esHoy && !!d.ingreso && !d.salida && !d.pausa, jornada = tarjetasTareas(d.tareas, esHoy, activo);
+  const faltan = d.tareas.filter(t => !/CONCLUIDA|APROBADA|NO_HECHA/.test(t.estado)).length;
+  const completar = () => confirmar('¿Completaste tu jornada?', '<p>Se guardará tu hora de salida.</p>', () => { hacer('asistencia', {tipo: 'salida'}); });
+  const total = d.tareas.reduce((a, t) => a + (t.minutos || 0), 0) + (d.minutosEntregados || 0), sinHacer = d.tareas.filter(t => t.estado === 'NO_HECHA').length;
+  const inicioJornada = !esHoy ? '' : !d.ingreso ? `<div class="card empezar"><p>Son las <b class="reloj">${horaLima()}</b>. Toca para empezar a trabajar.</p>${b('🟢 Comenzar mi jornada', () => confirmar('¿Comenzar tu jornada?', '<p>Se guardará tu hora de ingreso.</p>', comenzarJornada), 'verde enorme')}</div>`
+    : d.salida ? `<div class="card empezar"><h2>🎉 Buen trabajo, ${esc(miNombre())}</h2><p class="dicho">🕖 Jornada: ${d.ingreso} a ${d.salida} · <b>${enMin(Math.max(0, enMin24(d.salida) - enMin24(d.ingreso)))}</b><br>🧹 En tareas: <b>${enMin(total)}</b><br>✅ Hechas: ${hechas} de ${d.tareas.length}${sinHacer ? ' · ✋ No se pudo: ' + sinHacer : ''}</p>${b('↩️ Me equivoqué, seguir trabajando', () => confirmar('¿Seguir tu jornada?', '', () => { hacer('asistencia', {tipo: 'seguir'}); }), 'ambar ancho')}</div>` : faltan ? '' : `<div class="card empezar"><h2>🎉 ¡Terminaste todas tus tareas!</h2>${b('🏁 Completé mi jornada', completar, 'verde enorme')}</div>`;
+  const apoyo = d.tareas.filter(t => t.de && t.estado === 'PENDIENTE' && !t.inicio);
+  const cartel = !esHoy || d.salida ? '' : d.pausa ? `<div class="card empezar"><h2>⏸️ Estás en pausa</h2><p class="dicho">${esc(d.pausa)}. Tu supervisora ya lo sabe.</p>${b('▶️ Ya estoy bien, continuar', yaEstoyBien, 'verde enorme')}${tel(CTX.supervisora.celular, 'Llamar a la supervisora')}</div>`
+    : apoyo.length ? `<div class="card listo parpadea"><h2>➕ Te asignaron ${apoyo.length} ${apoyo.length === 1 ? 'tarea' : 'tareas'} de apoyo</h2><p>a ${[...new Set(apoyo.map(t => esc(corto(t.de))))].join(', ')}</p></div>` : '';
+  if (esHoy && d.ingreso && !d.salida) { const m = $('#fabm'); m.style.display = ''; m.className = d.pausa ? 'bien' : ''; m.innerHTML = d.pausa ? '▶️ Ya estoy<br>bien' : '🤒 No puedo<br>continuar'; }
+  $('#app').innerHTML = saludo(d.hoy) + menu('inicio') + (esHoy && d.tareas.length ? miAvance(hechas, d.tareas.length, sinHacer) : '') + cartel + inicioJornada + (esHoy ? encargosTrabajador(d.encargos || []) + ((d.avisos || []).length ? `<div class="card"><h2>📣 Mis avisos</h2>${d.avisos.map(x => fichaAviso(x)).join('')}${tel(CTX.supervisora.celular, 'Llamar a la supervisora')}</div>` : '') : '') + d.urgentes.map(u => `<div class="card urg"><h2>🚨 Urgente: ${esc(u.zona)}</h2><p>${esc(u.texto)}</p>${u.estado === 'ASIGNADA' ? b('🏃 Voy', () => confirmar('¿Confirmas que vas?', '', () => { hacer('aceptarUrgencia', {id: u.id}); })) : b('📷 Ya quedó limpio', () => cerrarConFoto(u))}</div>`).join('') +
+    `<div class="card">${dias(d.fecha, d.hoy)}<h2 style="margin-top:12px">📋 Mi jornada</h2><p>🏢 ${esc(d.puesto || 'Sin puesto fijo')}<br>⏰ ${d.entrada} a ${d.fin} · 🍽️ ${d.refrigerio ? d.refrigerio.join(' a ') : 'sin asignar'}</p>${esHoy ? '' : barra(hechas, d.tareas.length)}<br><small>${d.ingreso ? '🟢 Ingreso ' + d.ingreso : ''}</small></div>` + tarjetaBolsas(d.bolsas, esHoy) + jornada + (esHoy && d.ingreso && !d.salida && faltan ? `<div class="card"><button class="gris ancho" disabled>🔒 Completé mi jornada</button><small>Se activa cuando no queden tareas. Faltan ${faltan}.</small></div>` : '') + pie();
+}
+const ayudaUrgente = () => tel(CTX.supervisora.celular, 'Llamar a la supervisora') + tel('106', 'SAMU 106 (ambulancia)', 'rojo');
+function noPuedoContinuar() {
+  const elegir = (m, titulo, urgente) => () => {
+    $('#dlg').close();
+    confirmar(titulo, (urgente ? ayudaUrgente() : '') + '<p>Avisaremos a tu supervisora y tus tareas quedarán <b>en pausa</b>.</p>' + (m === 'OTRO' ? '<textarea id="ot" maxlength="200" rows="2" aria-label="Qué pasó" placeholder="Qué pasó"></textarea>' + elegirArchivo('oa', '🎙️', 'Audio', 'audio/*') : ''), () => {
+      const texto = m === 'OTRO' ? $('#ot').value.trim() : '', fa = m === 'OTRO' ? $('#oa').files[0] : null;
+      if (m === 'OTRO' && !texto && !fa) { aviso('Escribe o graba qué pasó'); return false; }
+      if (fa && fa.size > 5000000) { aviso('El audio es muy largo. Graba uno más corto.'); return false; }
+      const mandar = audio => llamar('noPuedo', {motivo: m, texto: texto, audio: partes(audio)}).then(() => { INICIO = {}; pintar(); mostrar('💛 Avisamos a tu supervisora', '<p class="dicho">No estás sola. Espera en un lugar seguro.</p>' + ayudaUrgente()); })
+        .catch(e => { if (e) mostrar('📵 No se envió', '<p><b>Llama por teléfono.</b></p>' + ayudaUrgente() + '<p><small>Motivo: ' + esc(e.motivo || 'sin conexión') + '</small></p>'); });
+      if (!fa) return mandar('');
+      const r = new FileReader(); r.onload = () => mandar(r.result); r.readAsDataURL(fa);
+    });
+  };
+  ventana('🤒 ¿Qué te pasa?', `<div class="opc">${b('🤕 Me caí / tuve un accidente', elegir('CAIDA', '🤕 ¿Te caíste?', true), 'rojo ancho')}${b('🤒 Me siento mal', elegir('MAL', '🤒 ¿Te sientes mal?', true), 'ambar ancho')}${b('🏠 Emergencia familiar', elegir('FAMILIA', '🏠 ¿Emergencia familiar?'), 'cielo ancho')}${b('✏️ Otro motivo', elegir('OTRO', '✏️ Otro motivo'), 'gris ancho')}${b('❌ No, sigo trabajando', () => $('#dlg').close(), 'verde ancho')}</div>`);
+}
+const yaEstoyBien = () => confirmar('¿Ya estás bien para continuar?', '<p>Tus tareas en pausa vuelven a quedar por hacer.</p>', () => { hacer('reanudar', {}); });
+function cerrarConFoto(u) {
+  confirmar('📷 Foto de cómo quedó', '<input id="fu" type="file" accept="image/*" aria-label="Foto">', () => {
+    const f = $('#fu').files[0]; if (!f) { aviso('Toma la foto'); return false; }
+    const im = new Image(); im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); hacer('cerrarUrgencia', {id: u.id, base64: c.toDataURL('image/jpeg', .75).split(',')[1]}); };
+    im.src = URL.createObjectURL(f);
+  });
+}
+function archivo(t, tipo) {
+  confirmar(tipo === 'image/*' ? '📷 Foto del trabajo' : '🎙️ Audio', `<p>Toma una ahora o elige una ya guardada.</p><input id="ar" type="file" accept="${tipo}" aria-label="Archivo">` + (tipo === 'image/*' ? '<select id="mm" aria-label="Momento"><option value="ANTES">Antes</option><option value="DESPUES">Después</option></select><small>Sin personas ni placas.</small>' : ''), () => {
+    const f = $('#ar').files[0]; if (!f) { aviso('Elige un archivo'); return false; }
+    const momento = $('#mm') ? $('#mm').value : '';
+    const enviar = url => hacer('evidencia', {id: t.id, momento, mime: url.slice(5, url.indexOf(';')), base64: url.split(',')[1]});
+    const r = new FileReader();
+    r.onload = () => { if (tipo !== 'image/*') return enviar(r.result); const im = new Image(); im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); enviar(c.toDataURL('image/jpeg', .75)); }; im.src = r.result; };
+    r.readAsDataURL(f);
+  });
+}
+/* ---------- planificar semana ---------- */
+let P = null, cambios = false;
+const EST = {T: '✅ Trabaja', D: '🛌 Descansa', V: '🌴 Vacaciones', M: '🩺 Médico', P: '📄 Permiso', X: '⛔ Fin contrato'};
+const ICO = {T: ['✅', 'Trabaja'], D: ['🛌', 'Descansa'], V: ['🌴', 'Vacac.'], M: ['🩺', 'Médico'], P: ['📄', 'Permiso'], X: ['⛔', 'Fin']};
+const NOM = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+const masDias = (f, n) => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const horas = p => { const m = t => +t.slice(0, 2) * 60 + +t.slice(3); return Math.round(p.dias.filter(e => e === 'T').length * (m(p.salida) - m(p.entrada) - 60) / 6) / 10; };
+let sel = null, dia = 0, alcance = 'dia', texto = '';
+function abrirSemana(f) { llamar('verSemana', {fecha: f}).then(r => { P = r; cambios = false; semana(); }).catch(() => {}); }
+const plano = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const zonaDe = id => P.catalogo.zonas.find(z => z.id === id);
+const laborDe = id => P.catalogo.labores.find(l => l.id === id);
+const persona = id => P.datos.personas.find(p => p.id === id);
+const puestoDe = id => P.datos.puestos.filter(q => q.persona === id).map(q => q.zona).join(' · ') || 'Sin puesto fijo';
+const delPuesto = (q, z) => z && (z.torre && q.zona.split(', ').includes(z.torre) || z.tipo === 'Cuarto de tachos' && q.zona === 'Tachos etapa ' + z.etapa || q.zona === 'Club House' && z.id.startsWith('CH-'));
+/* cada tarea: [persona, zona, labor, días L-D, soloEstaSemana] */
+function buscarLabores() {
+  const palabras = plano(texto).split(/\s+/).filter(Boolean), r = [];
+  if (!palabras.length) return [];
+  P.catalogo.zonas.forEach(z => P.catalogo.labores.forEach(l => {
+    if (l.id !== 'LB00' && !l.tipos.includes(z.tipo)) return;
+    const t = plano(l.nombre + ' ' + l.claves + ' ' + z.nombre + ' ' + z.tipo + ' ' + z.torre + (z.etapa ? ' etapa ' + z.etapa : ''));
+    if (palabras.every(p => t.includes(p))) r.push({z, l, peso: l.id === 'LB00' ? 1 : palabras.some(p => plano(l.nombre + ' ' + l.claves).includes(p)) ? 0 : 2});
+  }));
+  return r.sort((a, b) => a.peso - b.peso);
+}
+function agregarLabor(z, l) {
+  const una = alcance === 'dia' || l.uso;
+  const mask = una ? '0000000'.split('').map((c, i) => i === dia ? '1' : '0').join('') : alcance === 'lv' ? '1111100' : '1111111';
+  const t = P.datos.tareas.find(x => x[0] === sel && x[1] === z.id && x[2] === l.id);
+  if (t) t[3] = t[3].split('').map((c, i) => c === '1' || mask[i] === '1' ? '1' : '0').join('');
+  else P.datos.tareas.push(l.uso ? [sel, z.id, l.id, mask, 1] : [sel, z.id, l.id, mask]);
+  cambios = true; aviso('➕ ' + l.nombre + ' · ' + z.nombre); semana();
+}
+function resultados() {
+  const r = buscarLabores();
+  $('#res').innerHTML = !texto.trim() ? '' : !r.length ? '<small>Nada coincide. Prueba con menos palabras.</small>' :
+    r.slice(0, 15).map(x => `<div style="margin:4px 0">${b(`➕ ${x.l.emoji} ${esc(x.l.nombre)} · ${esc(x.z.nombre)}`, () => agregarLabor(x.z, x.l), 'menta')}</div>`).join('') + (r.length > 15 ? `<small>Hay ${r.length - 15} más: agrega una palabra.</small>` : '');
+}
+function diasDe(t) {
+  confirmar('📅 ¿Qué días?', `<div class="row">${NOM.map((n, i) => `<label style="text-align:center">${n}<br><input type="checkbox" data-d="${i}" ${t[3][i] === '1' ? 'checked' : ''} style="width:24px"></label>`).join('')}</div>
+    <label>Responsable<select id="rp"><option value="">— Sin responsable —</option>${P.datos.personas.map(p => `<option value="${p.id}" ${p.id === t[0] ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></label>`, () => {
+    t[3] = [...document.querySelectorAll('[data-d]')].map(c => c.checked ? '1' : '0').join(''); t[0] = $('#rp').value;
+    P.datos.tareas = P.datos.tareas.filter(x => x[3].includes('1')); cambios = true; semana();
+  });
+}
+function repartirSueltas() {
+  P.datos.tareas.filter(t => !t[0]).forEach(t => {
+    const z = zonaDe(t[1]), activos = P.datos.personas.filter(p => p.dias.includes('T'));
+    const peso = p => P.datos.tareas.filter(x => x[0] === p.id).length - (P.datos.tareas.some(x => x[0] === p.id && z && (zonaDe(x[1]) || {}).etapa === z.etapa) ? 15 : 0);
+    if (activos.length) t[0] = activos.sort((a, c) => peso(a) - peso(c))[0].id;
+  });
+  cambios = true; semana();
+}
+const lugarDe = t => { const z = zonaDe(t[1]); return !z ? '📍 Otros lugares' : z.torre ? '🏢 Torre ' + z.torre : '🌳 Zonas comunes'; };
+function tarjetaLabores() {
+  const D = P.datos;
+  if (sel === null || (sel && !persona(sel))) sel = D.personas[0] ? D.personas[0].id : '';
+  const delDia = id => D.tareas.filter(t => t[0] === id && t[3][dia] === '1');
+  const sueltas = D.tareas.filter(t => !t[0]), p = persona(sel);
+  const lista = sel ? delDia(sel) : sueltas;
+  return `<div class="card"><h2 class="paso"><i>3</i>📋 Labores de cada persona</h2><p><b>A.</b> Toca a la persona</p>
+    <div class="elegir">${D.personas.map(x => `<button class="quienb${x.id === sel ? ' sel' : ''}" style="${tono(x.nombre)}" data-a="${acciones.push(() => { sel = x.id; semana(); }) - 1}"><span class="ava">${esc(iniciales(x.nombre))}</span><span>${esc(x.nombre)}<br><small style="color:inherit">${delDia(x.id).length} labores</small></span></button>`).join('')}${b(`🪑 Sin responsable (${sueltas.length})`, () => { sel = ''; semana(); }, sel ? (sueltas.length ? 'ambar' : 'gris') : 'azul')}</div>
+    <p><b>B.</b> Toca el día</p><div class="semana">${NOM.map((n, i) => b(`${n}<br>${masDias(P.lunes, i).slice(8)}`, () => { dia = i; semana(); }, [i === dia ? 'sel' : i > 4 ? 'finde' : ''].join(''))).join('')}</div>
+    <div class="${p ? 'tonos' : ''}" style="margin-top:12px;${p ? tono(p.nombre) : ''}">${p ? `<h2>👤 ${esc(p.nombre)}</h2><p class="m">⏰ ${p.entrada} a ${p.salida} · 🍽️ ${p.refri === 'R1' ? '12 a 1' : '1 a 2'} · 🏢 ${esc(puestoDe(sel))}</p>${p.dias[dia] !== 'T' ? `<p>${EST[p.dias[dia]]}: sus labores de este día pasan a quienes trabajan.</p>` : ''}
+      <input id="bq" type="search" placeholder="🔎 Buscar: parrilla, vidrios, D1, cine…" value="${esc(texto)}" aria-label="Buscar labor">
+      <select id="al" aria-label="Cuándo se repite"><option value="dia">Agregar solo el ${NOM[dia]}</option><option value="lv">Agregar de lunes a viernes</option><option value="todos">Agregar toda la semana</option></select><div id="res"></div>`
+      : `<p class="m">Estas labores <b>no se generan</b> hasta que les pongas responsable.</p>${sueltas.length ? b('⚖️ Repartir entre los que trabajan', () => confirmar('¿Repartir ' + sueltas.length + ' labores?', '', repartirSueltas), 'azul') : ''}`}
+    ${(() => { let antes = ''; return [...lista].sort((a, c) => lugarDe(a).localeCompare(lugarDe(c))).map(t => { const g = lugarDe(t), cab = g !== antes ? `<h3 class="lugar">${esc(g)}</h3>` : ''; antes = g; const z = zonaDe(t[1]), l = laborDe(t[2]), torre = z && P.catalogo.torres.find(x => x.id === z.torre);
+      return cab + `<div class="labor"><span>${l.emoji} <b>${esc(l.nombre)}</b><br><small>${esc(z ? z.nombre : t[1] + ' (no activa)')}${z && z.tipo === 'Cuarto de tachos' && torre && torre.ducto === 'SI' ? ' · 🕳️ con ducto' : ''}${t[4] ? ' · solo esta semana' : ''}</small></span>
+        ${b('📅 Días', () => diasDe(t), 'cielo')}${b('🗑️ Quitar', () => confirmar(sel ? '¿Quitar el ' + NOM[dia] + '?' : '¿Eliminar de la semana?', '<p>' + esc(l.nombre) + '</p>', () => { if (sel) t[3] = t[3].slice(0, dia) + '0' + t[3].slice(dia + 1); else t[3] = '0000000'; P.datos.tareas = P.datos.tareas.filter(x => x[3].includes('1')); cambios = true; semana(); }), 'rosa')}</div>`; }).join(''); })() || '<p class="m">Sin labores este día.</p>'}</div></div>`;
+}
+function tarjetaTorres() {
+  const cambia = (t, campo, k) => confirmar(`¿Cambiar torre ${t.id}?`, '', () => { const v = t[k] === 'SI' ? 'NO' : 'SI'; llamar('guardarTorre', {torre: t.id, campo, valor: v}).then(() => { t[k] = v; aviso('✅ Guardado'); semana(); }).catch(() => {}); });
+  return `<details class="card"><summary><b>⚙️ Torres: ducto y cuarto de desechos</b></summary>${P.catalogo.torres.map(t => `<div class="row" style="padding:4px 0"><b class="grow">Torre ${t.id}</b>${b('🕳️ Ducto: ' + (t.ducto === 'SI' ? '✅ Sí' : '— No'), () => cambia(t, 'DUCTO', 'ducto'), t.ducto === 'SI' ? 'menta' : 'gris')}${b('🗑️ Cuarto: ' + (t.cuarto === 'SI' ? '✅ Sí' : '— No'), () => cambia(t, 'CUARTO_DESECHOS', 'cuarto'), t.cuarto === 'SI' ? 'menta' : 'gris')}</div>`).join('')}</details>`;
+}
+function salirPlan(fn) { if (!cambios) return fn(); confirmar('¿Salir sin guardar los cambios?', '', () => { cambios = false; fn(); }); }
+function alertas() {
+  const a = [], D = P.datos;
+  P.feriados.forEach(f => a.push('🎉 Feriado ' + f.fecha + ': ' + f.nombre + ' (solo zonas prioritarias)'));
+  D.personas.forEach(p => {
+    if (horas(p) > 48) a.push('⏱️ ' + p.nombre + ' supera 48 h (' + horas(p) + ')');
+    if (p.hasta && p.hasta <= masDias(P.lunes, 13)) a.push('📌 ' + p.nombre + ' termina contrato el ' + p.hasta);
+  });
+  const s = D.tareas.filter(t => !t[0]).length; if (s) a.push('🪑 ' + s + ' labores sin responsable: no se generarán');
+  NOM.forEach((n, i) => { const c = D.personas.filter(p => p.dias[i] === 'T').length; if (c < Math.ceil(D.personas.length / 2)) a.push('⚠️ ' + n + ': solo ' + c + ' personas'); });
+  return a;
+}
+function elegirEstado(p, i, tocar) {
+  mostrar(`${p.nombre} · ${NOM[i]} ${masDias(P.lunes, i).slice(8)}`, `<p>¿Qué hará este día?</p><div class="elegir">${['T', 'D', 'V', 'M', 'P'].map(e => b(`${EST[e]}${p.dias[i] === e ? ' ●' : ''}`, () => { $('#dlg').close(); tocar(() => p.dias[i] = e); }, 'e-' + e)).join('')}</div>`);
+}
+function estadoSemana() {
+  if (cambios) return ['pend', '⚠️', 'Hay cambios sin guardar', 'Toca Guardar o Publicar (abajo) para no perderlos.'];
+  if (P.estado === 'PUBLICADO') return ['pub', '✅', 'Semana publicada', 'El personal ya puede ver sus tareas.'];
+  if (P.estado === 'BORRADOR') return ['gua', '💾', 'Guardada como borrador', 'Falta publicar para que el personal la vea.'];
+  return ['no', '📝', 'Sin guardar', 'Arma la semana o copia la anterior.'];
+}
+function semana() {
+  acciones = []; const D = P.datos, al = alertas(), y = window.scrollY, est = estadoSemana(), abiertos = [...document.querySelectorAll('#app details')].map(x => x.open);
+  const tocar = fn => { fn(); cambios = true; semana(); };
+  const ir = n => () => salirPlan(() => abrirSemana(masDias(P.lunes, n)));
+  const guardar = publicar => confirmar(publicar ? '¿Está segura de publicar la semana?' : '¿Guardar como borrador?',
+    publicar ? '<p>El personal verá sus tareas. Lo ya iniciado se conserva.</p>' + (al.length ? '<p>⚠️ Hay ' + al.length + ' avisos por revisar.</p>' : '') : '<p>El personal todavía no lo verá.</p>',
+    () => { llamar('guardarSemana', {lunes: P.lunes, version: P.version, datos: D, publicar}).then(m => { aviso('✅ ' + m); cambios = false; abrirSemana(P.lunes); }).catch(() => {}); });
+  const copiar = () => confirmar('¿Está segura de copiar la semana anterior?', '<p>📋 Se traerán personas, horarios y labores de la semana anterior.</p><p style="color:var(--r)"><b>Reemplaza lo que ve ahora en pantalla.</b> No se guarda hasta que toque Guardar o Publicar.</p>',
+    () => { llamar('copiarAnterior', {fecha: P.lunes}).then(r => { P = r; cambios = true; semana(); aviso('📋 Copiada. Revisa y guarda.'); }).catch(() => {}); });
+  const nuevoT = () => salirPlan(() => confirmar('➕ Nuevo trabajador', '<input id="nn" placeholder="Nombre" aria-label="Nombre"><select id="nt" aria-label="Tipo"><option>DNI</option><option>CE</option><option>PASAPORTE</option></select><input id="nx" placeholder="Número de documento" aria-label="Documento"><input id="nc" inputmode="numeric" maxlength="9" placeholder="Celular (9 números)" aria-label="Celular">', () => { llamar('nuevoTrabajador', {nombre: $('#nn').value, tipo: $('#nt').value, doc: $('#nx').value, celular: $('#nc').value}).then(m => { aviso('✅ ' + m); abrirSemana(P.lunes); }).catch(() => {}); }));
+  const opciones = s => '<option value="">— Sin responsable —</option>' + D.personas.map(p => `<option value="${p.id}" ${p.id === s ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('');
+  const horario = p => () => confirmar('⏰ Horario de ' + p.nombre,
+    `<label>Entrada<input id="he" type="time" value="${p.entrada}"></label><label>Salida<input id="hs" type="time" value="${p.salida}"></label><label>Refrigerio<select id="hr"><option value="R1" ${p.refri === 'R1' ? 'selected' : ''}>12:00 a 13:00</option><option value="R2" ${p.refri === 'R2' ? 'selected' : ''}>13:00 a 14:00</option></select></label>`,
+    () => { const e = $('#he').value, s = $('#hs').value, r = $('#hr').value; if (!e || !s || s <= e) { aviso('Revisa las horas'); return false; } tocar(() => Object.assign(p, {entrada: e, salida: s, refri: r})); });
+  const ficha = p => `<div class="persona" style="${tono(p.nombre)}"><div class="row"><span class="ava">${esc(iniciales(p.nombre))}</span><h3 class="grow">${esc(p.nombre)}</h3><span class="tag">${horas(p)} h semana</span></div>
+    <div class="row" style="margin-top:8px">${b(`⏰ ${p.entrada} a ${p.salida} · 🍽️ ${p.refri === 'R1' ? '12 a 1' : '1 a 2'} · ✏️ Cambiar`, horario(p), 'grow s')}</div>
+    <div class="dias7">${p.dias.map((e, i) => { const c = `<small style="color:inherit">${NOM[i]} ${masDias(P.lunes, i).slice(8)}</small><em>${ICO[e][0]}</em>${ICO[e][1]}`;
+      return e === 'X' ? `<span class="e-X">${c}</span>` : `<button class="e-${e}" aria-label="${esc(p.nombre)} ${NOM[i]}: ${ICO[e][1]}. Cambiar" data-a="${acciones.push(() => elegirEstado(p, i, tocar)) - 1}">${c}</button>`; }).join('')}</div></div>`;
+  $('#app').innerHTML = menu('semana') + `<div class="card"><h2>🗓️ Planificar la semana</h2>
+    <div class="navdia"><button class="cielo" data-a="${acciones.push(ir(-7)) - 1}">◀ Semana anterior</button>
+      <div class="centro"><b>📅 ${fechaCorta(P.lunes)} al ${fechaCorta(masDias(P.lunes, 6))} ${masDias(P.lunes, 6).slice(0, 4)}</b><br><input type="date" id="calS" value="${P.lunes}" aria-label="Elegir semana en el calendario" title="Elige cualquier día de la semana"></div>
+      <button class="cielo" data-a="${acciones.push(ir(7)) - 1}">Semana siguiente ▶</button></div>
+    <div class="estado ${est[0]}" role="status"><span>${est[1]}</span><span><b>${est[2]}</b>${est[3]}${D.copiado ? '<br>📋 Copiada de la semana del ' + D.copiado : ''}</span></div>
+    <div class="bot">${b('📋 Copiar semana anterior', copiar, 'azul')}${b('➕ Nuevo trabajador', nuevoT, 'menta')}${b('❓ Ayuda', ayudaSupervisora, 'ambar')}</div></div>
+  ${al.length ? `<details class="card" style="border-color:#c79a3e;background:#fffaf0"><summary><b>🔔 Avisos por revisar (${al.length})</b></summary>${al.map(t => `<p style="margin:8px 0">${esc(t)}</p>`).join('')}</details>` : ''}
+  <div class="card"><h2 class="paso"><i>1</i>👥 Quién trabaja</h2><p class="m">Toca un día para cambiarlo.</p><div class="gente">${D.personas.map(ficha).join('')}</div></div>
+  <div class="card"><h2 class="paso"><i>2</i>🏢 Quién atiende cada torre</h2><div class="grid">${D.puestos.map((q, i) => { const p = persona(q.persona); return `<label class="tonos" style="${p ? tono(p.nombre) : '--c:#c79a3e;--t:#fdf6e6'}"><b>${esc(q.zona)}</b><select data-p="${i}">${opciones(q.persona)}</select></label>`; }).join('')}</div></div>
+  ${tarjetaLabores()}${tarjetaDotacion()}${tarjetaTorres()}
+  <div class="barrasave"><span>${est[1]} ${est[2]}</span>${P.estado === 'PUBLICADO' ? '' : b('💾 Guardar borrador', () => guardar(false), 'cielo')}${b(P.estado === 'PUBLICADO' ? '🚀 Publicar cambios' : '🚀 Publicar semana', () => guardar(true), 'verde')}</div>`;
+  document.querySelectorAll('#app details').forEach((x, i) => x.open = !!abiertos[i]);
+  document.querySelectorAll('[data-p]').forEach(s => s.onchange = () => tocar(() => {
+    const q = D.puestos[s.dataset.p]; D.tareas.forEach(t => { if (t[0] === q.persona && delPuesto(q, zonaDe(t[1]))) t[0] = s.value; }); q.persona = s.value; }));
+  $('#calS').onchange = e => { const f = e.target.value; if (f) salirPlan(() => abrirSemana(f)); };
+  if ($('#bq')) { $('#al').value = alcance; $('#al').onchange = e => alcance = e.target.value; $('#bq').oninput = e => { texto = e.target.value; resultados(); }; resultados(); }
+  window.scrollTo(0, y);
+}
+
+/* ---------- avance del día: equipo, mapa y personas ---------- */
+const pct = (a, c) => c ? Math.round(100 * a / c) : 0;
+const cerrada = t => /CONCLUIDA|APROBADA|NO_HECHA/.test(t.estado);
+const color = (ok, total, enMarcha) => total && ok === total ? 'fin' : ok || enMarcha ? 'medio' : 'nada';
+const hechoFalta = (ok, total) => `<div class="bar"><i style="width:${pct(ok, total)}%"></i></div><div class="hf"><span class="h">✅ <b>${pct(ok, total)}%</b> hecho</span><span class="f">⏳ <b>${total ? 100 - pct(ok, total) : 0}%</b> falta</span></div><div>${ok} de ${total} áreas · ${total - ok ? 'faltan ' + (total - ok) : 'no falta ninguna'}</div>`;
+function verGrupo(titulo, areas) {
+  const falta = areas.filter(a => !hecha(a)), listas = areas.filter(hecha);
+  const linea = a => `<div class="tarea"><b>${a.estado === 'EN_CURSO' ? '🧹 ' : ''}${esc(a.zona)}</b><small>${esc(a.labor || '')} · 👤 ${esc(a.quien ? corto(a.quien) : 'Sin responsable')} · ${ETIQ[a.estado] || a.estado}${a.desde ? ' desde ' + a.desde : ''}</small></div>`;
+  mostrar(titulo, areas.length ? `${hechoFalta(listas.length, areas.length)}${falta.length ? '<h3>Falta</h3>' + falta.map(linea).join('') : '<p class="dicho">🎉 Todo hecho.</p>'}${listas.length ? '<details><summary>✅ Hechas (' + listas.length + ')</summary>' + listas.map(linea).join('') + '</details>' : ''}` : '<p>No tiene tareas este día.</p>');
+}
+function mapaAvance(d) {
+  const de = g => d.plano.areas.filter(a => a.g === g);
+  const torre = t => {
+    const l = de(t.id), ok = l.filter(hecha).length, quienes = [...new Set(l.map(a => a.quien).filter(Boolean))].map(n => corto(n).slice(0, 2).toUpperCase());
+    return `<button class="tw ${color(ok, l.length, l.some(enCurso))}" aria-label="Torre ${t.id}: ${pct(ok, l.length)} por ciento" data-a="${acciones.push(() => verGrupo('🏢 Torre ' + t.id, l)) - 1}"><b>${t.vacante ? '⚠️ ' : ''}${esc(t.id)}</b><span>${l.length ? pct(ok, l.length) + '%' : '—'}</span><small>${quienes.slice(0, 2).join(' ') + (quienes.length > 2 ? ' +' : '') || '—'}</small></button>`;
+  };
+  const franja = (g, titulo) => {
+    const l = de(g), ok = l.filter(hecha).length;
+    return `<button class="zg ${color(ok, l.length, l.some(enCurso))}" data-a="${acciones.push(() => verGrupo(titulo, l)) - 1}"><span class="row"><b class="grow">${titulo}</b><b>${l.length ? pct(ok, l.length) + '%' : '—'}</b></span><span class="bar"><i style="width:${pct(ok, l.length)}%"></i></span></button>`;
+  };
+  const etapas = [...new Set(d.plano.torres.map(t => t.etapa))].sort();
+  return `<h3>🗺️ Mapa del avance</h3>${etapas.map(e => `<div class="etapa"><small><b>Etapa ${esc(e)}</b></small><div class="torres">${d.plano.torres.filter(t => t.etapa === e).map(torre).join('')}</div></div>`).join('')}
+    ${franja('CLUB', '🏛️ Club House y amenidades')}${franja('EXT', '🌳 Exteriores y estacionamientos')}
+    <small>Gris: sin empezar · Ámbar: en progreso · Verde: terminado${d.plano.torres.some(t => t.vacante) ? ' · ⚠️ sin responsable fijo' : ''}. Toca una torre para ver qué falta.</small>`;
+}
+function detalleAvance(d) {
+  const esHoy = d.fecha === d.hoy, ahora = enMin24(horaLima24());
+  const nombre = p => p.corto || corto(p.nombre);
+  const filas = d.equipo.map(p => {
+    const a = p.asistencia, curso = p.tareas.find(enCurso);
+    const tareasMin = p.tareas.reduce((n, t) => n + (enCurso(t) && !esHoy ? t.minutos : lleva(t)), 0) + (p.minutosEntregados || 0);
+    const hasta = a.salida ? enMin24(a.salida) : esHoy ? ahora : 0, jornada = a.ingreso && hasta ? Math.max(0, hasta - enMin24(a.ingreso)) : 0;
+    const noPudo = p.tareas.filter(t => t.estado === 'NO_HECHA').length;
+    return {p: p, a: a, curso: curso, tareasMin: tareasMin, jornada: jornada, noPudo: noPudo, termino: p.total > 0 && p.tareas.every(cerrada), avance: p.hechas > 0 || !!curso || noPudo > 0,
+      libre: !a.ingreso && !p.hechas && /^(DESCANSO|FALTA|DESCANSO_MEDICO|PERMISO|VACACIONES)$/.test(p.estado)};
+  });
+  const total = d.equipo.reduce((n, p) => n + p.total, 0), ok = d.equipo.reduce((n, p) => n + p.hechas, 0);
+  const activos = filas.filter(f => !f.libre && (f.a.ingreso || f.avance)).sort((x, y) => (!!y.curso - !!x.curso) || pct(y.p.hechas, y.p.total) - pct(x.p.hechas, x.p.total));
+  const sinIngreso = filas.filter(f => !f.libre && !f.a.ingreso && !f.avance && f.p.total), sinTareas = filas.filter(f => !f.libre && !f.a.ingreso && !f.avance && !f.p.total), libres = filas.filter(f => f.libre);
+  const mensaje = d.fecha > d.hoy ? '🗓️ Este día aún no llega.' : !total ? '📭 No hay tareas planificadas este día.'
+    : !filas.some(f => f.avance) ? (esHoy ? '⏳ Todavía no hay ningún área en progreso.' : '📭 No se registró avance este día.')
+    : esHoy && !filas.some(f => f.curso) && ok < total ? '⏸️ Ahora mismo nadie tiene un área en progreso.' : '';
+  const tarjeta = f => `<div class="avp ${f.termino ? 'fin' : ''}" style="${tono(f.p.nombre)}"><div class="row"><span class="ava">${esc(iniciales(f.p.nombre))}</span><b class="grow">${esc(nombre(f.p))}</b>${f.termino ? '<span class="tag">🎉 Terminó</span>' : ''}</div>
+    ${hechoFalta(f.p.hechas, f.p.total)}${f.noPudo ? `<div>✋ ${f.noPudo} no se pudo</div>` : ''}
+    <div>${f.a.ingreso ? '🕖 Inicio ' + f.a.ingreso + (f.a.salida ? ' · Fin ' + f.a.salida : '') : '⏳ Sin ingreso'}</div>
+    <div>🧹 En tareas <b>${enMin(f.tareasMin)}</b></div>
+    ${f.a.ingreso ? `<div>⏱️ ${f.a.salida ? 'Total jornada <b>' + enMin(f.jornada) + '</b>' : esHoy ? 'Lleva <b>' + enMin(f.jornada) + '</b>' : '⚠️ No cerró su jornada'}</div>` : ''}
+    ${f.p.pausa ? `<div>⏸️ En pausa: ${esc(f.p.pausa)}</div>` : esHoy && f.curso ? `<div class="ahoraen">👉 Ahora: <b>${esc(f.curso.zona)}</b> (${f.curso.tramo || f.curso.inicio})</div>` : ''}</div>`;
+  const lista = (titulo, l, extra) => l.length ? `<p><b>${titulo}</b></p>${l.map(f => `<div class="lin"><span class="grow">${esc(nombre(f.p))}</span>${extra(f)}</div>`).join('')}` : '';
+  return `<div class="detalle"><h3>${esHoy ? 'Hoy, hasta las ' + horaLima24() : fechaLarga(d.fecha)}</h3>
+    ${mensaje ? `<p class="dicho">${mensaje}</p>` : ''}
+    ${total ? `<div class="avt"><b>👥 TODO EL EQUIPO</b>${hechoFalta(ok, total)}</div>${mapaAvance(d)}` : ''}
+    ${activos.length ? '<h3>👥 Por persona</h3>' + activos.map(tarjeta).join('') : ''}
+    ${d.fecha <= d.hoy ? lista('⏳ Sin ingreso', sinIngreso, f => `<span>0 de ${f.p.total}</span>`) : ''}
+    ${total ? lista('📭 Sin tareas este día', sinTareas, () => '') : ''}${lista('🛌 No trabajan', libres, () => '')}</div>`;
+}
+function supervisora(d) {
+  if (SEG) return seguimiento(d);
+  acciones = []; const tot = d.equipo.reduce((a, p) => a + p.total, 0), ok = d.equipo.reduce((a, p) => a + p.hechas, 0);
+  const ESTADOS = {'SIN INGRESO': '⏳ Sin ingreso', DESCANSO: '🛌 Descansa', FALTA: '❌ Faltó', DESCANSO_MEDICO: '🩺 Descanso médico', TARDANZA: '⏰ Tardanza', PERMISO: '📄 Permiso', VACACIONES: '🌴 Vacaciones'};
+  const estadoDe = e => ESTADOS[e] || (e.startsWith('DESDE') ? '🟢 Trabajando desde ' + e.slice(6) : e.startsWith('SALIÓ') ? '🔚 Salió ' + e.slice(6) : e);
+  conAviso(false); campana(d.avisos || []);
+  $('#app').innerHTML = saludo(d.hoy) + menu('inicio') + bandeja(d.avisos || []) + `<div class="card">${dias(d.fecha, d.hoy)}${b('<span class="row"><b class="grow">📈 Avance del día</b><b>' + (DET ? '▲ Ocultar' : '▼ Ver mapa') + '</b></span><span class="bar"><i style="width:' + pct(ok, tot) + '%"></i></span><small>' + ok + ' de ' + tot + ' áreas · ' + pct(ok, tot) + '% · toca aquí</small>', () => { DET = !DET; const y = window.scrollY; supervisora(d); window.scrollTo(0, y); }, 'zg avance')}
+    <div class="semana">${d.semana.map((s, i) => b(`${fechaCorta(s.fecha).replace(/ [a-zé]{3}$/, '')}<br><small style="color:inherit">${s.total ? Math.round(100 * s.hechas / s.total) + '%' : '—'}</small>`, () => { fecha = s.fecha; DET = true; pintar(); }, [s.fecha === d.fecha ? 'sel' : s.fecha < d.hoy ? 'pasado' : i > 4 ? 'finde' : '', s.fecha === d.hoy ? 'hoy' : ''].join(' '))).join('')}</div>
+    <small>Gris: días pasados · Crema: fin de semana · Borde azul: hoy</small>${DET ? detalleAvance(d) : ''}</div>
+    <div class="acc">${b('🚨 Nueva urgencia', () => confirmar('Nueva urgencia', `<select id="uz" aria-label="Zona">${d.zonas.map(z => `<option value="${esc(z.id)}">${esc(z.nombre)}</option>`).join('')}</select><textarea id="ut" aria-label="Qué pasó" placeholder="Qué pasó"></textarea>`, () => { const t = $('#ut').value.trim(); if (!t) { aviso('Describe qué pasó'); return false; } hacer('urgencia', {zona: $('#uz').value, texto: t}); }), 'rojo')}
+    ${b('🗓️ Planificar semana', () => abrirSemana(), 'azul')}</div>` +
+    d.urgentes.map(u => `<div class="card urg"><h2>🚨 ${esc(u.zona)}</h2><p>${esc(u.texto)}</p><p class="m">${u.estado === 'EN_CAMINO' ? '🏃 En camino: ' + esc(u.quien) : u.estado === 'SIN_RESPUESTA' ? '⚠️ Nadie respondió: llama por teléfono' : u.quien ? '⏳ Esperando que acepte ' + esc(u.quien) : 'Sin asignar'}</p><div class="row">
+      ${u.candidatos.slice(0, 3).map(c => b(`${esc(c.nombre)} · ${c.motivo}`, () => confirmar('¿Asignar a ' + c.nombre + '?', '', () => { hacer('asignarUrgencia', {id: u.id, persona: c.id}); }), 's')).join('')}
+      ${b('Cerrar', () => confirmar('¿Cerrar la urgencia?', '', () => { hacer('cerrarUrgencia', {id: u.id}); }))}</div></div>`).join('') +
+    `<div class="grid">` + d.equipo.map((p, n) => `<div class="card persona" style="${tono(p.nombre)}"><div class="row"><span class="ava">${esc(iniciales(p.nombre))}</span><h3 class="grow">${esc(p.nombre)}</h3><span class="tag">${esc(estadoDe(p.estado))}</span></div>${barra(p.hechas, p.total)}
+      ${d.fecha === d.hoy ? `<div class="sec">${encargosTarjeta(p, true)}${tel(p.celular, 'Llamar')}</div>` : ''}
+      <div class="sec">${lineaBolsas(p, d.fecha === d.hoy) || '<small>🛍️ Hoy no necesita bolsas</small>'}</div>
+      <div class="sec"><details><summary>Ver ${p.total} tareas</summary>${p.tareas.map(t => `<div style="border-top:1px solid var(--l);padding:6px 0"><div class="row"><span class="grow">${t.emoji} ${esc(t.labor)} · ${esc(t.zona)}</span><span class="tag ${t.estado}">${ETIQ[t.estado] || t.estado}</span></div>${t.motivo ? `<small>${esc(t.motivo)}</small>` : ''}
+        <div class="row">${b('👁️ Ver envíos', () => llamar('evidencias', {id: t.id}).then(ev => confirmar('Envíos: ' + t.zona, ev.length ? ev.map(e => e.tipo === 'AUDIO' ? `<audio controls src="${e.src}"></audio>` : `<p>${e.momento}<br><img alt="${e.momento}" src="${e.src}" style="max-width:100%"></p>`).join('') : '<p>Sin envíos.</p>', () => {})).catch(() => {}), 's')}
+        ${t.estado === 'CONCLUIDA' ? b('👍 Aprobar', () => confirmar('¿Aprobar?', '', () => { hacer('tarea', {id: t.id, version: t.version, estado: 'APROBADA'}); }), 's') + b('👎 Observar', () => confirmar('¿Qué corregir?', '<textarea id="ob" aria-label="Observación"></textarea>', () => { hacer('tarea', {id: t.id, version: t.version, estado: 'OBSERVADA', motivo: $('#ob').value}); }), 's') : ''}</div></div>`).join('')}</details></div>
+      <div class="sec acc">${d.fecha === d.hoy ? b('📝 Registrar ausencia', () => confirmar('Ausencia de ' + p.nombre, '<select id="ta" aria-label="Tipo"><option value="FALTA">Falta</option><option value="DESCANSO_MEDICO">Descanso médico</option><option value="TARDANZA">Tardanza</option><option value="PERMISO">Permiso</option><option value="VACACIONES">Vacaciones</option></select><small>Después podrás repartir sus tareas.</small>', () => { const tipo = $('#ta').value; llamar('ausencia', {persona: p.id, tipo: tipo}).then(m => { aviso('✅ ' + m); INICIO = {}; tipo === 'TARDANZA' ? pintar() : abrirRepartir(p.id); }).catch(() => {}); }), 'gris') : ''}
+      ${b('🔑 Olvidó su clave', () => confirmar('¿Restablecer la clave de ' + p.nombre + '?', '<p>Úsalo si olvidó su clave o se bloqueó por fallar 5 veces. Su clave vuelve a ser su número de documento y se cierra su sesión abierta. No borra tareas.</p>', () => { hacer('restablecer', {persona: p.id}); }), 'gris')}</div></div>`).join('') + `</div>` + pie();
+  if (irAvisos) { irAvisos = false; $('#avisos').scrollIntoView(); window.scrollBy(0, -80); }
+}
+const enMin = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60 ? m % 60 + ' min' : '');
+function registrarSalida(p, f) {
+  confirmar('🔚 Salida: ' + p.nombre, '<label for="ih">¿A qué hora salió?</label><input id="ih" type="time" value="16:00"><textarea id="im" maxlength="120" rows="2" placeholder="Motivo (obligatorio)" aria-label="Motivo"></textarea>', () => {
+    const motivo = $('#im').value.trim(), h = $('#ih').value;
+    if (!motivo || !h) { aviso('Escribe la hora y el motivo'); return false; }
+    hacer('ajustarIngreso', {persona: p.id, fecha: f, hora: h, motivo: motivo, salida: true});
+  });
+}
+function corregirIngreso(p, f, justificar) {
+  const a = p.asistencia;
+  confirmar((justificar ? '📝 Justificar: ' : '🕒 Hora de ingreso: ') + p.nombre, (justificar ? `<p>Llegó ${a.ingreso}. La tardanza dejará de contar.</p>`
+    : `<label for="ih">¿A qué hora llegó?</label><input id="ih" type="time" value="${a.ingreso || a.entrada}">`) + '<textarea id="im" maxlength="120" rows="2" placeholder="Motivo (obligatorio)" aria-label="Motivo"></textarea>', () => {
+    const motivo = $('#im').value.trim(), h = justificar ? '' : $('#ih').value;
+    if (!motivo) { aviso('Escribe el motivo'); return false; }
+    if (!justificar && !h) { aviso('Indica la hora'); return false; }
+    hacer('ajustarIngreso', {persona: p.id, fecha: f, hora: h, motivo: motivo, justificar: justificar});
+  });
+}
+const verEnvios = t => llamar('evidencias', {id: t.id}).then(ev => mostrar('Envíos: ' + t.zona, ev.length ? ev.map(e => e.tipo === 'AUDIO' ? `<audio controls src="${e.src}"></audio>` : `<p>${e.momento}<br><img alt="${e.momento}" src="${e.src}" style="max-width:100%"></p>`).join('') : '<p>Sin envíos.</p>')).catch(() => {});
+function seguimiento(d) {
+  acciones = []; conAviso(false); campana(d.avisos || []);
+  const pasado = d.fecha <= d.hoy;
+  const filaRevisar = t => `<div style="border-top:1px solid var(--l);padding:8px 0"><div class="row"><span class="grow">${t.emoji} ${esc(t.labor)} · <b>${esc(t.zona)}</b></span><span class="tag ${t.estado}">${ETIQ[t.estado] || t.estado}</span></div>${t.motivo ? `<small>${esc(t.motivo)}</small>` : ''}
+    <div class="row">${t.estado === 'NO_HECHA' && d.fecha === d.hoy ? b('🔄 Dar a otra persona', () => abrirRepartir(t.persona, t.id), 's') : ''}${t.envios ? b('👁️ Ver envíos (' + t.envios + ')', () => verEnvios(t), 's') : ''}${t.estado === 'CONCLUIDA' ? b('👍 Aprobar', () => confirmar('¿Aprobar?', '<p>' + esc(t.labor + ' · ' + t.zona) + '</p>', () => { hacer('tarea', {id: t.id, version: t.version, estado: 'APROBADA'}); }), 's') + b('👎 Observar', () => confirmar('¿Qué corregir?', '<textarea id="ob" aria-label="Observación"></textarea>', () => { hacer('tarea', {id: t.id, version: t.version, estado: 'OBSERVADA', motivo: $('#ob').value}); }), 's') : ''}</div></div>`;
+  const tarjetaSeg = p => {
+    const a = p.asistencia, libre = /^(DESCANSO|FALTA|DESCANSO_MEDICO|PERMISO|VACACIONES)$/.test(p.estado) && !a.ingreso;
+    p.tareas.forEach(t => t.persona = p.id);
+    const no = p.tareas.filter(t => t.estado === 'NO_HECHA'), ver = p.tareas.filter(t => t.envios && t.estado !== 'NO_HECHA' && t.estado !== 'APROBADA');
+    const avisos = (d.avisos || []).filter(x => x.quien === p.nombre && x.estado !== 'RESUELTO').length;
+    const linea = libre ? `<div class="punt">${{DESCANSO: '🛌 Descansa', FALTA: '❌ Faltó', DESCANSO_MEDICO: '🩺 Descanso médico', PERMISO: '📄 Permiso', VACACIONES: '🌴 Vacaciones'}[p.estado]}</div>`
+      : !a.ingreso ? `<div class="punt ${pasado ? 'mal' : ''}">⏳ Sin ingreso <small>(entra ${a.entrada})</small></div>`
+      : `<div class="punt ${a.tarde ? 'mal' : 'bien'}">${a.tarde ? `⏰ Ingresó ${a.ingreso} · <b>${enMin(a.tarde)} tarde</b>` : `🟢 Ingresó ${a.ingreso}${a.justificada ? ' · justificado' : ' · a tiempo'}`}
+        ${a.salida ? `<br>🔚 Salió ${a.salida}${a.antes ? ` · <b>${enMin(a.antes)} antes</b>` : ''}` : ''}${a.motivo ? `<br><small>📝 ${esc(a.motivo)}${a.original ? ' (marcó ' + a.original + ')' : ''}</small>` : ''}</div>`;
+    return `<div class="card persona" style="${tono(p.nombre)}"><div class="row"><span class="ava">${esc(iniciales(p.nombre))}</span><h3 class="grow">${esc(p.nombre)}</h3></div>${linea}
+      ${pasado && !libre ? `<div class="row">${a.tarde ? b('📝 Justificar', () => corregirIngreso(p, d.fecha, true), 's') : ''}${b('🕒 ' + (a.ingreso ? 'Corregir hora' : 'Registrar ingreso'), () => corregirIngreso(p, d.fecha, false), 's')}${a.ingreso && !a.salida ? b('🔚 Registrar salida', () => registrarSalida(p, d.fecha), 's') : ''}</div>` : ''}
+      ${p.pausa ? `<p class="punt mal">⏸️ <b>En pausa:</b> ${esc(p.pausa)}</p>` : ''}
+      ${d.fecha === d.hoy && repartibles(p).length ? `<div class="row">${b('🔄 Repartir tareas (' + repartibles(p).length + ')', () => abrirRepartir(p.id), 'azul')}${p.pausa ? b('▶️ Ya está bien', () => confirmar('¿Puede continuar?', '', () => { hacer('reanudar', {persona: p.id}); }), 's') : a.ingreso && !a.salida ? b('⏸️ Pausar', () => confirmar('⏸️ Pausar a ' + p.nombre, '<textarea id="pm" maxlength="120" rows="2" aria-label="Motivo" placeholder="Motivo (obligatorio)"></textarea>', () => { const m = $('#pm').value.trim(); if (!m) { aviso('Escribe el motivo'); return false; } hacer('pausar', {persona: p.id, motivo: m}); }), 's') : ''}</div>` : ''}
+      ${p.tareas.some(t => t.de) ? `<details><summary>➕ Recibió ${p.tareas.filter(t => t.de).length} de apoyo</summary>${p.tareas.filter(t => t.de).map(t => `<div class="tarea"><b>${esc(t.zona)}</b><small>de ${esc(t.de)} · ${ETIQ[t.estado] || t.estado}</small>${d.fecha === d.hoy && t.estado === 'PENDIENTE' && !t.inicio ? b('↩️ Devolver', () => confirmar('¿Devolver esta tarea?', ficha(t), () => { hacer('devolver', {id: t.id}); }), 's') : ''}</div>`).join('')}</details>` : ''}
+      ${p.tareas.filter(enCurso).map(t => `<p>🧹 Haciendo desde ${t.tramo || t.inicio}: <b>${esc(t.zona)}</b></p>`).join('')}
+      ${p.tareas.some(t => t.fin && hecha(t)) ? `<details><summary>⏱️ Tiempos · ${enMin(p.tareas.reduce((s, t) => s + t.minutos, 0))} en tareas</summary>${p.tareas.filter(t => t.fin && hecha(t)).map(t => `<div style="border-top:1px solid var(--l);padding:6px 0">${esc(t.zona)}<br><small>${tiempos(t)}</small></div>`).join('')}</details>` : ''}
+      ${barra(p.hechas, p.total)}${avisos ? `<p>🔔 <b>${avisos}</b> ${avisos > 1 ? 'avisos pendientes' : 'aviso pendiente'}</p>` : ''}
+      ${no.length ? `<div class="sec"><b>✋ No se pudo (${no.length})</b>${no.map(filaRevisar).join('')}</div>` : ''}
+      ${ver.length ? `<div class="sec"><b>📷 Por revisar (${ver.length})</b>${ver.map(filaRevisar).join('')}</div>` : ''}</div>`;
+  };
+  $('#app').innerHTML = saludo(d.hoy) + menu('seguimiento') + `<div class="card">${dias(d.fecha, d.hoy)}<h2 style="margin-top:12px">📋 Seguimiento del día</h2><small>Tolerancia de ingreso: 15 minutos.</small></div><div class="grid">${d.equipo.map(tarjetaSeg).join('')}</div>` + pie();
+}
+/* ---------- repartir ---------- */
+const repartibles = p => p.tareas.filter(t => /^(PENDIENTE|PAUSADA|EN_CURSO|OBSERVADA)$/.test(t.estado));
+function abrirRepartir(id, solo) {
+  llamar('tablero', {fecha: ''}).then(d => {
+    const p = d.equipo.find(x => x.id === id); if (!p) return;
+    const lista = solo ? p.tareas.filter(t => t.id === solo) : repartibles(p);
+    if (!lista.length) { aviso('No tiene tareas por repartir'); SEG = true; return pintar(); }
+    lista.sort((a, c) => (a.prioridad > c.prioridad ? 1 : a.prioridad < c.prioridad ? -1 : ordenNatural(a.zona, c.zona)));
+    REP = {d: d, p: p, lista: lista, tareas: new Set(lista.map(t => t.id)), gente: new Set(), motivo: p.pausa || (solo ? 'No pudo' : '')};
+    verRepartir(); window.scrollTo(0, 0);
+  }).catch(() => {});
+}
+function disponibles() {
+  const torres = new Set(REP.lista.map(t => t.torre).filter(Boolean));
+  return REP.d.equipo.filter(x => x.id !== REP.p.id && x.asistencia.ingreso && !x.asistencia.salida && !x.pausa && !/^(FALTA|DESCANSO_MEDICO|PERMISO|VACACIONES)$/.test(x.estado))
+    .map(x => ({id: x.id, nombre: x.nombre, quedan: repartibles(x).length, cerca: x.tareas.some(t => torres.has(t.torre))}))
+    .sort((a, c) => (c.cerca - a.cerca) || a.quedan - c.quedan);
+}
+/** Cada tarea va a quien menos le queda; quien ya trabaja en esa torre tiene ventaja. */
+function planReparto() {
+  const libres = disponibles(), elegidos = libres.filter(x => !REP.gente.size || REP.gente.has(x.id));
+  const carga = {}; elegidos.forEach(x => carga[x.id] = x.quedan);
+  return REP.lista.filter(t => REP.tareas.has(t.id)).map(t => {
+    const peso = x => carga[x.id] - (REP.d.equipo.find(e => e.id === x.id).tareas.some(k => k.torre && k.torre === t.torre) ? 3 : 0);
+    const x = [...elegidos].sort((a, c) => peso(a) - peso(c))[0]; if (x) carga[x.id]++;
+    return {id: t.id, a: x ? x.id : ''};
+  });
+}
+function enviarReparto(cambios, titulo, detalle) {
+  const motivo = $('#rm').value.trim(); REP.motivo = motivo;
+  if (!cambios.length) return aviso('Elige al menos una tarea');
+  if (!motivo) { $('#rm').focus(); return aviso('Escribe el motivo'); }
+  confirmar(titulo, detalle, () => { llamar('repartir', {persona: REP.p.id, motivo: motivo, cambios: cambios}).then(m => { aviso('✅ ' + m); INICIO = {}; REP = null; SEG = true; pintar(); }).catch(() => {}); });
+}
+function verRepartir() {
+  acciones = []; conAviso(false);
+  const p = REP.p, libres = disponibles(), elegidas = REP.lista.filter(t => REP.tareas.has(t.id));
+  const salir1 = () => { REP = null; SEG = true; pintar(); };
+  const marcarTodo = () => { REP.tareas = new Set(elegidas.length === REP.lista.length ? [] : REP.lista.map(t => t.id)); verRepartir(); };
+  $('#app').innerHTML = menu('repartir') + `<div class="card"><h2>🔄 Repartir tareas de ${esc(p.nombre)}</h2>${p.pausa ? `<p class="punt mal">⏸️ ${esc(p.pausa)}</p>` : ''}${b('⬅️ Volver', salir1, 's')}</div>
+    <div class="card"><h2>1. Qué repartir (${elegidas.length} de ${REP.lista.length})</h2>${b(elegidas.length === REP.lista.length ? '☐ Quitar todas' : '☑️ Marcar todas', marcarTodo, 's')}
+      ${REP.lista.map(t => `<label class="elige"><input type="checkbox" data-rt="${t.id}" ${REP.tareas.has(t.id) ? 'checked' : ''}><span>${t.prioridad === 'A' ? '❗ ' : ''}<b>${esc(t.zona)}</b><br><small>${t.emoji} ${esc(t.labor)} · ${ETIQ[t.estado] || t.estado}</small></span></label>`).join('')}</div>
+    <div class="card"><h2>2. A quién</h2>${libres.length ? libres.map((x, i) => `<label class="elige"><input type="checkbox" data-rg="${x.id}" ${REP.gente.has(x.id) ? 'checked' : ''}><span>${i === 0 ? '⭐ ' : ''}<b>${esc(x.nombre)}</b><br><small>le quedan ${x.quedan}${x.cerca ? ' · en la misma torre' : ''}</small></span></label>`).join('') + '<small>Si no marcas a nadie, se reparte entre todas las disponibles.</small>' : '<p>⚠️ No hay nadie disponible: solo quienes ya ingresaron y no han salido. Puedes dejarlas como «No se hará hoy».</p>'}</div>
+    <div class="card"><h2>3. Confirmar</h2><textarea id="rm" maxlength="120" rows="2" aria-label="Motivo" placeholder="Motivo (obligatorio)">${esc(REP.motivo)}</textarea>
+      ${libres.length ? b('✅ Repartir', () => {
+        const c = planReparto(), n = {}; c.forEach(x => n[x.a] = (n[x.a] || 0) + 1);
+        enviarReparto(c, '¿Repartir ' + c.length + ' tareas?', Object.keys(n).map(k => { const x = libres.find(y => y.id === k); return `<p class="dicho"><b>${esc(x.nombre)}</b> recibe ${n[k]} (quedará con ${x.quedan + n[k]})${x.quedan + n[k] > 15 ? ' ⚠️ muy cargada' : ''}</p>`; }).join(''));
+      }, 'verde enorme') : ''}
+      <div style="margin-top:10px">${b('🚫 No se hará hoy', () => enviarReparto(elegidas.map(t => ({id: t.id, a: ''})), '¿Dejar sin hacer?', '<p class="dicho">' + elegidas.length + ' tareas quedarán como «No se hará hoy».</p>'), 'gris ancho')}</div></div>` + pie();
+  document.querySelectorAll('[data-rt],[data-rg]').forEach(c => c.onchange = () => {
+    const set = c.dataset.rt ? REP.tareas : REP.gente, k = c.dataset.rt || c.dataset.rg; c.checked ? set.add(k) : set.delete(k);
+    REP.motivo = $('#rm').value; const y = window.scrollY; verRepartir(); window.scrollTo(0, y);
+  });
+}
+function junta(d) {
+  acciones = [];
+  $('#app').innerHTML = saludo(hoyLima()) + menu('inicio') + `<div class="card"><h2>📊 Últimos 7 días</h2>${barra(d.hechas, d.total)}</div><div class="grid">` +
+    [['✋ No realizadas', d.noHechas], ['📝 Ausencias', d.ausencias], ['🚨 Urgencias abiertas', d.urgentes]].map(k => `<div class="card"><small>${k[0]}</small><div style="font-size:30px">${k[1]}</div></div>`).join('') +
+    d.etapas.map(e => `<div class="card"><b>${esc(e.nombre)}</b>${barra(e.hechas, e.total)}</div>`).join('') + `</div>` +
+    `<div class="card"><h2>🕒 Asistencia del mes</h2>${d.asistencia.map(p => `<div style="border-top:1px solid var(--l);padding:8px 0"><b>${esc(p.nombre)}</b><br>${p.dias} ${p.dias === 1 ? 'día' : 'días'} · ${p.veces ? `⏰ ${p.veces} ${p.veces === 1 ? 'tardanza' : 'tardanzas'} (${enMin(p.tarde)})` : 'sin tardanzas'}${p.antes ? ' · 🔚 ' + enMin(p.antes) + ' antes' : ''}${p.justificadas ? ' · 📝 ' + p.justificadas + (p.justificadas === 1 ? ' justificada' : ' justificadas') : ''}</div>`).join('')}<small>Control interno. No reemplaza el registro oficial de asistencia.</small></div>` + pie();
+}
+/* franja de señal: se ve cuando no hay señal o hay marcas esperando */
+function franja(e) {
+  const r = $('#red'); if (!r) return;
+  if (e.pendientes) { r.className = e.sinSenal ? '' : 'env'; r.textContent = e.sinSenal ? `📴 Sin señal. Tus ${e.pendientes} marcas están guardadas en el celular y se enviarán solas.` : `⏳ Enviando ${e.pendientes} marcas guardadas…`; r.style.display = 'block'; }
+  else if (e.sinSenal) { r.className = ''; r.textContent = '📴 Sin señal. Sigue trabajando: tus marcas se guardan y se envían solas.'; r.style.display = 'block'; }
+  else r.style.display = 'none';
+}
+MHT.onCambio = franja; franja(MHT.estado());
+MHT.onRechazo = l => { INICIO = {}; MAPA = null; aviso('⚠️ ' + (l.length === 1 ? 'Una marca no se pudo guardar: ' : l.length + ' marcas no se pudieron guardar. ') + l[0].error); if (S.token) pintar(); };
+const s0 = MHT.sesion(); if (s0 && s0.token) { S = s0; pintar(); } else acceso();
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+let tic = 0;
+setInterval(() => { tic++; if (S.token && S.rol !== 'ADMIN' && (S.rol === 'SUPERVISOR' || tic % 2 === 0) && !P && !M && !REP && !ocupado && !$('#dlg').open && !document.querySelector('details[open]:not(.grupo)')) pintar(true); }, 30000);
+</script></body></html>
